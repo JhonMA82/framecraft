@@ -294,7 +294,7 @@ class EndToEnd(Setup):
     def test_installer_idempotence_preserves_profile_and_skill_paths(self):
         workspace = self.root / 'workspace with spaces'
         env = os.environ | {'FRAMECRAFT_HOME': str(self.root / 'installed')}
-        command = [os.sys.executable, 'install.py', '--project-local', str(workspace)]
+        command = [os.sys.executable, 'install.py', '--legacy-only', '--project-local', str(workspace)]
         subprocess.run(command, cwd=ROOT, env=env, check=True, capture_output=True)
         config_file = self.root / 'installed/config.json'
         save(config_file, {'schema': 1, 'language': 'es-MX', 'duration': 11})

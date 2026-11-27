@@ -1,0 +1,184 @@
+diff --git a/backlot/state.py b/backlot/state.py
+index 7c37d99..5fbd88e 100644
+--- a/backlot/state.py
++++ b/backlot/state.py
+@@ -182,7 +182,11 @@ def _build_stage_rail(
+         ):
+             saw_wait = any(v.get("status") == "awaiting_human" for v in versions)
+             approved = bool(cp.get("human_approved"))
+-            entry["gate_skipped"] = not (saw_wait or approved)
++            from lib.checkpoint import _valid_delegation
++            delegation = cp.get("metadata", {}).get("delegated_approval")
++            delegated = _valid_delegation(delegation, cp.get("project_id"), name, historical=True)
++            entry["delegated_approval"] = delegated
++            entry["gate_skipped"] = not (saw_wait or approved or delegated)
+         rail.append(entry)
+ 
+     # Checkpoints for stages the manifest doesn't declare (legacy runs,
+diff --git a/backlot/ui/board.js b/backlot/ui/board.js
+index 1a921f9..85574c0 100644
+--- a/backlot/ui/board.js
++++ b/backlot/ui/board.js
+@@ -124,7 +124,7 @@ function stageSub(st) {
+   if (st.status === "in_progress") return "in progress";
+   if (st.status === "failed") return st.error ? String(st.error).slice(0, 60) : "failed";
+   if (st.timestamp) {
+-    const approved = st.gated && st.human_approved ? " · approved" : "";
++    const approved = st.delegated_approval ? " · pre-authorized" : st.gated && st.human_approved ? " · approved" : "";
+     return fmtClock(st.timestamp) + approved;
+   }
+   return "";
+@@ -241,6 +241,7 @@ function renderDrawer(s) {
+     el("div", { class: "drawer-head" },
+       el("h3", {}, `${st.name} — ${st.status}`),
+       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
++      st.delegated_approval ? el("span", { class: "gate-chip" }, "PRE-AUTHORIZED") : null,
+       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
+       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
+       el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+diff --git a/lib/checkpoint.py b/lib/checkpoint.py
+index e85ccb7..ecf34c2 100644
+--- a/lib/checkpoint.py
++++ b/lib/checkpoint.py
+@@ -348,9 +348,10 @@ def _enforce_stage_prerequisites(
+         if checkpoint.get("status") != "completed":
+             incomplete.append(predecessor)
+             continue
+-        if _stage_requires_approval(pipeline_type, predecessor) and not checkpoint.get(
+-            "human_approved"
+-        ):
++        if (_stage_requires_approval(pipeline_type, predecessor)
++                and not checkpoint.get("human_approved")
++                and not _valid_delegation(checkpoint.get("metadata", {}).get("delegated_approval"),
++                                          project_id, predecessor, historical=True)):
+             unapproved.append(predecessor)
+ 
+     if incomplete or unapproved:
+@@ -439,6 +440,22 @@ def _merge_decision_log(
+         json.dump(existing, f, indent=2)
+ 
+ 
++def _valid_delegation(receipt, project_id, stage, *, historical=False):
++    """Accept an explicit Frame Craft delegation separately from interactive consent."""
++    from time import time
++
++    return (isinstance(receipt, dict)
++            and receipt.get("issuer") == "framecraft"
++            and receipt.get("project_id") == project_id
++            and receipt.get("stage") == stage
++            and isinstance(receipt.get("policy_digest"), str)
++            and len(receipt["policy_digest"]) == 64
++            and isinstance(receipt.get("issued"), (int, float))
++            and isinstance(receipt.get("expires"), (int, float))
++            and receipt["issued"] <= receipt["expires"]
++            and (historical or receipt["issued"] <= time() <= receipt["expires"]))
++
++
+ def write_checkpoint(
+     pipeline_dir: Path,
+     project_id: str,
+@@ -455,6 +472,7 @@ def write_checkpoint(
+     cost_snapshot: Optional[dict] = None,
+     error: Optional[str] = None,
+     metadata: Optional[dict] = None,
++    delegated_approval: Optional[dict] = None,
+ ) -> Path:
+     """Write a checkpoint file for a pipeline stage."""
+     # Backfill identity fields from the project marker so omitted kwargs
+@@ -498,7 +516,7 @@ def write_checkpoint(
+     gated = bool(manifest_gate) or human_approval_required
+     if gated:
+         human_approval_required = True
+-        if status == "completed" and not human_approved:
++        if status == "completed" and not human_approved and not _valid_delegation(delegated_approval, project_id, stage):
+             gate_source = (
+                 f"human_approval_default: true in the {pipeline_type!r} manifest"
+                 if manifest_gate
+@@ -541,6 +559,12 @@ def write_checkpoint(
+         checkpoint["cost_snapshot"] = cost_snapshot
+     if error is not None:
+         checkpoint["error"] = error
++    if delegated_approval is not None:
++        if not _valid_delegation(delegated_approval, project_id, stage):
++            raise CheckpointValidationError("Invalid or expired delegation")
++        metadata = {**(metadata or {}), "delegated_approval": delegated_approval}
++    elif metadata and "delegated_approval" in metadata:
++        raise CheckpointValidationError("Delegated approval must use the explicit parameter")
+     if metadata is not None:
+         checkpoint["metadata"] = metadata
+ 
+diff --git a/tools/video/hyperframes_compose.py b/tools/video/hyperframes_compose.py
+index 5619481..c6bb46c 100644
+--- a/tools/video/hyperframes_compose.py
++++ b/tools/video/hyperframes_compose.py
+@@ -345,7 +345,8 @@ class HyperFramesCompose(BaseTool):
+             return None
+         try:
+             proc = subprocess.run(
+-                [npx, "--offline", cls._NPM_PACKAGE, "--version"],
++                ([os.environ["OPENMONTAGE_HYPERFRAMES_BIN"], "--version"]
++                 if os.getenv("OPENMONTAGE_HYPERFRAMES_BIN") else [npx, "--offline", cls._NPM_PACKAGE, "--version"]),
+                 capture_output=True,
+                 text=True,
+                 timeout=15,
+@@ -376,7 +377,8 @@ class HyperFramesCompose(BaseTool):
+ 
+         try:
+             proc = subprocess.run(
+-                [npx, "--yes", cls._NPM_PACKAGE, "doctor", "--json"],
++                ([os.environ["OPENMONTAGE_HYPERFRAMES_BIN"], "doctor", "--json"]
++                 if os.getenv("OPENMONTAGE_HYPERFRAMES_BIN") else [npx, "--yes", cls._NPM_PACKAGE, "doctor", "--json"]),
+                 capture_output=True,
+                 text=True,
+                 timeout=20,
+@@ -1393,7 +1395,8 @@ class HyperFramesCompose(BaseTool):
+         want to raise CalledProcessError on non-zero exits — the caller
+         parses lint/validate/render exit codes itself.
+         """
+-        cmd = ["npx", "--yes", "hyperframes", *args]
++        pinned = os.getenv("OPENMONTAGE_HYPERFRAMES_BIN")
++        cmd = [pinned, *args] if pinned else ["npx", "--yes", "hyperframes", *args]
+         # On Windows, resolve the .cmd wrapper so subprocess can find it
+         # without shell=True.
+         if os.name == "nt":
+diff --git a/tools/video/video_compose.py b/tools/video/video_compose.py
+index d5066e3..1a53f5e 100644
+--- a/tools/video/video_compose.py
++++ b/tools/video/video_compose.py
+@@ -484,6 +484,9 @@ class VideoCompose(BaseTool):
+         crf = inputs.get("crf", 23)
+         preset = inputs.get("preset", "medium")
+         profile_name = inputs.get("profile")
++        target_fps = inputs.get("fps", 30)
++        if type(target_fps) is not int or not 1 <= target_fps <= 120:
++            return ToolResult(success=False, error="Invalid composition fps")
+ 
+         # Resolve target resolution + fit mode. Priority: explicit `profile`
+         # arg > edit_decisions.metadata.compose_target > default (landscape HD).
+@@ -603,7 +606,7 @@ class VideoCompose(BaseTool):
+                             f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease",
+                             f"pad={target_w}:{target_h}:(ow-iw)/2:(oh-ih)/2:color=black",
+                         ]
+-                    vf_parts: list[str] = [*geom, "setsar=1", "fps=30"]
++                    vf_parts: list[str] = [*geom, "setsar=1", f"fps={target_fps}"]
+                     af_parts: list[str] = []
+                     if speed != 1.0:
+                         vf_parts.append(f"setpts={1.0/speed}*PTS")
+@@ -618,7 +621,7 @@ class VideoCompose(BaseTool):
+                         "-crf", str(crf),
+                         "-preset", preset,
+                         "-pix_fmt", "yuv420p",
+-                        "-r", "30",
++                        "-r", str(target_fps),
+                     ])
+ 
+                     # Audio handling: some source clips have no audio stream
+@@ -653,7 +656,7 @@ class VideoCompose(BaseTool):
+                             "-crf", str(crf),
+                             "-preset", preset,
+                             "-pix_fmt", "yuv420p",
+-                            "-r", "30",
++                            "-r", str(target_fps),
+                             "-c:a", "aac",
+                             "-b:a", "192k",
+                             "-ar", "48000",

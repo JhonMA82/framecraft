@@ -1,0 +1,181 @@
+[
+  {
+    "id": "agentic-video-foundry",
+    "repository": "https://github.com/ZetaZeroHub/agentic-video-foundry",
+    "commit": "10226bd24005e4aabeb26caa3ab7c9f9db7abbed",
+    "license": "MIT",
+    "styles": [
+      "*"
+    ],
+    "files": [
+      "skills/agentic-video-foundry/SKILL.md",
+      "skills/agentic-video-foundry/references/existing-video-analysis.md"
+    ]
+  },
+  {
+    "id": "avatar-skills",
+    "repository": "https://github.com/puntorigen/avatar-skills",
+    "commit": "8d0c1d0de848c3b189b99763396a688877f7ceb0",
+    "license": "MIT",
+    "styles": [
+      "avatar",
+      "faceless",
+      "viral-explainer"
+    ],
+    "files": [
+      "avatar-reel-composer/SKILL.md",
+      "avatar-talking-video/SKILL.md",
+      "broll-core/SKILL.md",
+      "audio-theater/SKILL.md",
+      "video-scene-analysis/SKILL.md"
+    ]
+  },
+  {
+    "id": "motion-tools-and-skills",
+    "repository": "https://github.com/VisualxIntelligence/motion-tools-and-skills",
+    "commit": "0d00fd179880bad18b8ce479ead8c010070496c2",
+    "license": "MIT; comprobar referencias externas",
+    "styles": [
+      "science-3d",
+      "isometric-explainer",
+      "data-storytelling",
+      "editorial-collage"
+    ],
+    "files": [
+      "docs/guides/iart-motion-fundamentals/diagram-animation/SKILL.md",
+      "docs/guides/iart-motion-fundamentals/beat-sync-editing/SKILL.md",
+      "docs/guides/iart-motion-fundamentals/shot-composition/SKILL.md"
+    ]
+  },
+  {
+    "id": "animation-skills",
+    "repository": "https://github.com/Hmzbo/animation-skills",
+    "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
+    "license": "MIT",
+    "styles": [
+      "science-3d",
+      "animated-story",
+      "isometric-explainer"
+    ],
+    "files": [
+      "skills/oss/manim/SKILL.md",
+      "skills/oss/threejs/SKILL.md",
+      "skills/oss/motion-canvas/SKILL.md"
+    ]
+  },
+  {
+    "id": "motion-skills",
+    "repository": "https://github.com/iart-ai/motion-skills",
+    "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+    "license": "MIT (code and docs); servicio aparte",
+    "styles": [
+      "kinetic-typography",
+      "premium-commercial"
+    ],
+    "files": [
+      "README.md"
+    ]
+  },
+  {
+    "id": "video-talkcraft",
+    "repository": "https://github.com/Vincentwei1021/video-talkcraft",
+    "commit": "57300498a46db6e55a3d824f5555265da1e5c9cd",
+    "license": "Licencia propia; solo instalación local para uso personal",
+    "styles": [
+      "kinetic-typography",
+      "viral-explainer",
+      "faceless"
+    ],
+    "files": [
+      "SKILL.md",
+      "references/cards/line-chart-story-draw.md",
+      "references/review-protocol.md",
+      "references/shot-design.md"
+    ]
+  },
+  {
+    "id": "video-shotcraft",
+    "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+    "commit": "1152363da5c824b32dba6d8a2ef7f935b677e445",
+    "license": "Apache-2.0",
+    "styles": [
+      "cinematic-documentary",
+      "mystery-documentary",
+      "animated-story",
+      "premium-commercial"
+    ],
+    "files": [
+      "SKILL.md",
+      "references/final-review.md",
+      "references/music-beat-sync.md",
+      "references/shots/camera/depth-layer-moves.md"
+    ]
+  },
+  {
+    "id": "motionmaxxing",
+    "repository": "https://github.com/Tejashmakwana/motionmaxxing",
+    "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+    "license": "Apache-2.0",
+    "styles": [
+      "kinetic-typography",
+      "animated-story",
+      "editorial-collage",
+      "premium-commercial"
+    ],
+    "files": [
+      "SKILL.md",
+      "references/motion.md",
+      "references/sound-sync.md"
+    ]
+  },
+  {
+    "id": "awesome-agent-motion-skills",
+    "repository": "https://github.com/charetterat/awesome-agent-motion-skills",
+    "commit": "643c07d28b0e372caa1b5602901739747fcd233e",
+    "license": "CC BY 4.0",
+    "styles": [
+      "*"
+    ],
+    "files": [
+      "data/skills.json"
+    ]
+  },
+  {
+    "id": "hyperframes",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "commit": "3c85fbcde6eff6218fff2542ddd7473e75eea617",
+    "license": "Apache-2.0",
+    "styles": [
+      "viral-explainer",
+      "kinetic-typography",
+      "ink-animation",
+      "premium-commercial"
+    ],
+    "files": [
+      "skills/hyperframes/SKILL.md",
+      "skills/hyperframes-registry/SKILL.md",
+      "skills/style-sampling/SKILL.md",
+      "skills/reverse-any-video/SKILL.md"
+    ]
+  },
+  {
+    "id": "skills",
+    "repository": "https://github.com/remotion-dev/skills",
+    "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+    "license": "Sin licencia raíz verificada; instalación local",
+    "styles": [
+      "science-3d",
+      "animated-maps",
+      "animated-story",
+      "avatar",
+      "data-storytelling",
+      "cinematic-documentary",
+      "faceless"
+    ],
+    "files": [
+      "skills/remotion-best-practices/SKILL.md",
+      "skills/remotion-captions/SKILL.md",
+      "skills/remotion-maps/SKILL.md"
+    ]
+  }
+]

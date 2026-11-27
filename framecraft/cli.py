@@ -14,15 +14,15 @@ from .core import Error, HOME, config, identifier, project_lock, project_path, r
 from .ledger import Ledger, money
 from .providers import Provider, catalog, credentials
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get('FRAMECRAFT_RELEASE_ROOT', Path(__file__).resolve().parents[1]))
 
 
-def caps(values):
+def caps(values, inventory=None):
     try:
         pairs = dict(v.split('=', 1) for v in values)
     except ValueError:
         raise Error('Especifica topes con --cap modelo=USD.') from None
-    if set(pairs) - catalog().keys() or any(money(x) <= 0 for x in pairs.values()):
+    if set(pairs) - (catalog() if inventory is None else inventory).keys() or any(money(x) <= 0 for x in pairs.values()):
         raise Error('Modelo desconocido o tope no positivo.')
     return pairs
 
@@ -224,6 +224,15 @@ def batch_run(args):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == 'montage':
+        from .montage import dispatch as montage_dispatch
+        try:
+            print(json.dumps(montage_dispatch(argv[1:]), ensure_ascii=False, indent=2))
+            return 0
+        except (Error, ValueError, OSError, TypeError, KeyError, subprocess.SubprocessError) as exc:
+            print(f'Frame Craft: {exc}', file=sys.stderr)
+            return 2
     p = argparse.ArgumentParser(prog='framecraft', description='Frame Craft · From idea to screen.')
     p.add_argument('--version', action='version', version=core.VERSION)
     parsers = p.add_subparsers(dest='command', required=True)

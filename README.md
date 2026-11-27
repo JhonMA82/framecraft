@@ -1,81 +1,48 @@
 # Frame Craft
 
-*From idea to screen.*
+Harness personal para dirigir producciones audiovisuales con OMP, Codex y Claude Code. Frame Craft conserva tus preferencias, prepara la autorización y coordina al agente. OpenMontage ejecuta sus propios pipelines, checkpoints y herramientas de composición. Backlot permite seguir cada producción.
 
-Un harness personal de producción audiovisual. El agente investiga, escribe, dirige y revisa. Frame Craft guarda el proyecto, aplica la autorización de gasto y ejecuta la narración, medios, composición y entrega. La salida inicial es un MP4 vertical en es-MX y se puede ajustar a horizontal o cuadrado.
+## Instalación
 
-## Instalar
-
-Base verificada en Linux x86-64 con Python 3.12 y FFmpeg 7.1.5. Usa Linux o WSL con un FFmpeg que incluya **ffprobe, librsvg, libass y libx264**. El proyecto usa **uv** como gestor de Python y dependencias: `.python-version` fija 3.12, `pyproject.toml` declara 3.11–3.13 y `uv.lock` conserva la resolución. El núcleo no tiene dependencias externas. En Debian 13 o derivadas que empaqueten estos filtros:
+En Linux o WSL, prepara Git, uv, Node 22+ y FFmpeg con ffprobe, libass, librsvg y libx264. El paquete requiere Python 3.12 en los entornos que prepara uv. En Debian compatible, el paquete de sistema es `ffmpeg`. Desde este checkout:
 
 ```bash
-sudo apt install ffmpeg fonts-dejavu-core
-curl -LsSf https://astral.sh/uv/install.sh | sh   # o el paquete uv de tu distribución
-uv run install.py
+uv run --locked install.py
 ```
 
-`uv run` prepara el entorno del checkout con Python 3.12; `install.py` aprovisiona `$HOME/.framecraft/venv` con uv, instala ahí el paquete y escribe el lanzador. Si falta Python 3.12, uv lo descarga. Si FFmpeg y uv ya están disponibles, basta el último comando. Para timestamps por palabra y Studio local instala ambos componentes en una sola invocación, con Node 22+ y npm:
-
-```bash
-uv run install.py --whisper --hyperframes
-```
-
-El instalador imprime la ruta del ejecutable. Usa esa ruta o añade `$HOME/.framecraft/bin` al PATH. `--agents omp` instala solo en OMP. `--project-local DIR` limita el descubrimiento a ese proyecto. Las instalaciones personales usan las rutas oficiales de descubrimiento de OMP, Codex y Claude Code. En Windows el lanzador es `framecraft.cmd`; usa WSL si la distribución nativa de FFmpeg carece de librsvg. macOS y Windows nativo quedan sujetos a verificar el build de FFmpeg y Chrome/Whisper de la plataforma.
+El instalador aprovisiona OpenMontage, Backlot, HyperFrames, Remotion, Chromium, Faster Whisper y recursos creativos fijados. El paso inicial descarga dependencias. Usa el ejecutable impreso por el instalador o añádelo al PATH. `--agents omp` instala solo la skill de OMP. `--project-local DIR` permite limitar el descubrimiento a un workspace.
 
 ```bash
 framecraft doctor
-framecraft demo --case science
+framecraft montage doctor
+framecraft montage backlot
 ```
 
-La muestra offline crea `candidate.mp4` con voz sintética Flite en inglés, rótulos en español y recursos locales. Requiere FFmpeg con filtro `flite`. El diagnóstico muestra si está presente.
+## Primer video
 
-Para trabajar desde el checkout sin instalar el lanzador:
+Configura `FAL_KEY` en el entorno de la sesión que usará el broker. Crea una sesión de OMP e invoca `/skill:framecraft-director` o escribe la intención de forma natural. En Codex usa `$framecraft-director` y en Claude Code `/framecraft-director`.
 
-```bash
-uv sync
-uv run framecraft demo --case science
-uv run python -m unittest discover -s tests -v
-```
+> Crea un explicativo vertical de un minuto sobre la circulación de la sangre. Usa diagramas con movimiento y narra en español mexicano.
 
-## Primer vídeo
+El Director prepara la estrategia y registra la autorización inicial que hayas concedido. Los pasos creativos, JSON, selección de herramientas y composición son internos al flujo del agente. El resultado aprobado aparece en `renders/final.mp4`. Backlot permite inspeccionar guion, storyboard, progreso, costes y recursos. Los artefactos y la composición editable permanecen en el proyecto.
 
-1. Configura `FAL_KEY` en el entorno de la sesión. Consulta [la guía de validación real](docs/validation-real.md) para verificar credenciales, costes y capacidades.
-2. Abre una nueva sesión de OMP, Codex o Claude Code y pide: «Crea un vídeo vertical de 60 segundos sobre cómo funciona un terremoto. Usa narración en español mexicano, diagrama de la falla y montaje documental».
-3. Si existe una política vigente, la skill ejecuta la producción dentro de esa autorización. Para la primera autorización, el Director prepara el plan y muestra la exposición antes de que decidas el límite. Define una voz mexicana de preferencia cuando el proveedor la ofrezca.
-4. Recibe `final.mp4`, portada, subtítulos, guion, storyboard, fuentes, texto para publicar, proyecto editable, procedencia, costes y reporte de calidad.
+## Operación
 
-En OMP puedes escribir la petición naturalmente o invocar `/skill:framecraft-director`. En Codex selecciona `$framecraft-director` o escribe la petición. En Claude Code invoca `/framecraft-director` o deja que la detecte automáticamente. La skill usa la ruta absoluta al CLI instalada y respeta los permisos del anfitrión.
+- `framecraft montage next ID` recupera el siguiente paso nativo.
+- `framecraft montage backlot ID` abre la producción; `--serve` permite mantener Backlot en primer plano.
+- `framecraft montage studio ID` abre el Studio del renderizador cuando el proyecto contiene su composición.
+- `framecraft montage models` muestra los modelos y rutas disponibles.
+- `framecraft montage reference PERFIL VIDEO` mide una referencia audiovisual local.
+- `framecraft channel CANAL --file AJUSTES.json` y `framecraft config` conservan preferencias.
 
-## Producir y recuperar
+La preparación de proyectos nuevos y series usa `montage start` o `montage batch`. Las producciones que ya existían conservan los comandos anteriores (`run`, `resume`, `regenerate`) y sus archivos. Reejecuta el instalador desde la revisión nueva para actualizar sin mover el directorio de proyectos.
 
-| Comando | Resultado |
-| --- | --- |
-| `framecraft config [--file AJUSTES.json]` | Muestra o actualiza preferencias persistentes. |
-| `framecraft channel CANAL --file CANAL.json` | Guarda preferencias de voz, público, estilo, formato, marca, presupuesto y reglas editoriales. |
-| `framecraft reference VIDEO PERFIL` | Perfil editable con cortes estimados, paleta, volumen y hoja de contactos. |
-| `framecraft new "Intención" --channel CANAL --reference PERFIL` | Guarda la intención, valores efectivos y sugerencia de paleta de referencia. |
-| `framecraft run ID` | Renderiza el plan y crea el candidato técnico para revisar. |
-| `framecraft status ID`, `framecraft resume ID` | Consulta o retoma la producción. |
-| `framecraft inspect ID` | Extrae fotogramas para revisión creativa. |
-| `framecraft review ID REVISION.json` | Publica `final.mp4` local si las dos revisiones pasan. |
-| `framecraft regenerate ID ESCENA [--voice]` | Repite el recurso visual de la escena o la voz. El montaje final se recompone. |
-| `framecraft edit-voice ID ESCENA AUDIO` | Importa voz local autorizada y recompone. |
-| `framecraft studio ID ESCENA` | Abre HyperFrames Studio para una composición por escena. |
-| `framecraft batch LOTE ARCHIVO.json --channel CANAL` y `framecraft batch-run LOTE` | Crea producciones y ejecuta sus planes. La autorización registrada en un proyecto cubre su lote. |
-| `framecraft models`, `framecraft styles` | Catálogo versionado de proveedores y perfiles creativos. |
+## Documentación y pruebas
 
-El CLI recibe `plan.json` generado por el agente. Consulta el [contrato](skills/framecraft-director/references/production.md) para construirlo o editarlo. Cada producción conserva todos sus archivos en el directorio de proyectos configurado. La aprobación creativa de los modos `assisted` y `director` se registra con `approve ID`: en asistido afecta dirección inicial y en director el plan completo. El automático inicia trabajo de pago solo después de una autorización financiera explícita.
-
-## Actualizar
-
-Descomprime la versión nueva y ejecuta `uv run install.py` con las mismas opciones. La nueva versión usa otra carpeta de binarios y conserva proyectos, perfiles, autorizaciones y configuración schema 1 bajo `FRAMECRAFT_HOME`. El instalador rechaza colisiones con archivos ajenos. El mismo comando se puede repetir.
-
-## Documentación
-
-- [Configuración, formatos, canales y recuperación](docs/operations.md)
-- [Validación explícita con APIs reales](docs/validation-real.md)
+- [Procedimientos y recuperación](docs/operations.md)
+- [Validación comercial explícita](docs/validation-real.md)
 - [Biblioteca creativa](docs/creative-library.md)
-- [Auditoría de upstream](docs/architecture/upstream-audit.md) y [decisiones](docs/architecture/decisions.md)
-- [Cierre y evidencias](docs/delivery-report.md)
+- [Contratos de ejecución](docs/architecture/runtime-contracts.md)
+- [Auditoría](docs/architecture/upstream-audit.md), [integraciones](docs/architecture/upstream-integration-matrix.md) e [informe de entrega](docs/delivery-report.md)
 
-Pruebas de ingeniería sin credenciales en el repositorio: `uv run python -m unittest discover -s tests -v`.
+Ejecuta `uv run --locked python -m unittest discover -s tests -v`. Las pruebas nativas se habilitan cuando `FRAMECRAFT_HOME` apunta a una instalación completa. El programa `examples/native_showcase.py` genera las muestras locales con los renderizadores instalados. Los tests de proveedores comerciales utilizan respuestas simuladas.

@@ -1,5 +1,6 @@
 """Install/update Frame Craft from this release directory."""
 import argparse
+import hashlib
 import os
 from pathlib import Path
 import shlex
@@ -45,6 +46,7 @@ def main():
     parser.add_argument('--hyperframes', action='store_true', help='Prepara Studio y Chromium.')
     parser.add_argument('--whisper', action='store_true', help='Instala Faster Whisper en un entorno aislado.')
     parser.add_argument('--project-local', type=Path, help='Instala las skills en un workspace específico.')
+    parser.add_argument('--legacy-only', action='store_true', help='Instala solo el CLI anterior para proyectos existentes.')
     args = parser.parse_args()
     if sys.version_info < (3, 11):
         raise Error('Frame Craft requiere Python 3.11+. Ejecuta `uv run install.py`.')
@@ -55,28 +57,35 @@ def main():
     status = doctor()
     if not all(status[key] for key in ('ffmpeg', 'ffprobe', 'svg', 'subtitles', 'x264')):
         raise Error('Instala FFmpeg con ffprobe, librsvg, libass y libx264. Consulta README.md.')
-    target = HOME / 'versions' / core.VERSION
+    source_files = sorted(p for p in (ROOT / 'framecraft').rglob('*')
+                          if p.is_file() and p.suffix in {'.py', '.json'})
+    signature = hashlib.sha256()
+    for path in [ROOT / 'pyproject.toml', *source_files]:
+        signature.update(str(path.relative_to(ROOT)).encode())
+        signature.update(path.read_bytes())
+    release = core.VERSION + '-' + signature.hexdigest()[:12]
+    target = HOME / 'versions' / release
     ownership = HOME / 'installed-files.json'
     owned = set(read(ownership)) if ownership.exists() else set()
-    for name in ('framecraft', 'docs', 'examples', 'skills'):
+    for name in ('framecraft', 'docs', 'examples', 'skills', 'recipes'):
         copy_tree(ROOT / name, target / name)
     for name in ('pyproject.toml', 'README.md'):
         shutil.copyfile(ROOT / name, target / name)
-    environment = HOME / 'venv'
+    environment = HOME / 'venvs' / release
     python = environment / ('bin/python' if SHELL else 'Scripts/python.exe')
-    checked(uv(), 'venv', environment, '--python', '3.12', '--clear')
-    checked(uv(), 'pip', 'install', '--python', python, '--reinstall', target)
-    stale = target / 'framecraft-entry.py'
-    if stale.exists():
-        stale.unlink()
-    if args.whisper:
+    executable = environment / ('bin/framecraft' if SHELL else 'Scripts/framecraft.exe')
+    if not python.exists():
+        checked(uv(), 'venv', environment, '--python', '3.12')
+    if not executable.exists():
+        checked(uv(), 'pip', 'install', '--python', python, target)
+    if args.whisper or not args.legacy_only:
         env = HOME / 'whisper'
         python = env / ('bin/python' if SHELL else 'Scripts/python.exe')
         if not python.exists():
             checked(uv(), 'venv', env, '--python', '3.12')
         checked(uv(), 'pip', 'install', '--python', python,
                 '-r', ROOT / 'integrations' / 'whisper' / 'requirements.txt')
-    if args.hyperframes:
+    if args.hyperframes or not args.legacy_only:
         npm = shutil.which('npm') or shutil.which('npm.cmd')
         if not npm or int(core.run(['node', '-v']).stdout.strip().lstrip('v').split('.')[0]) < 22:
             raise Error('HyperFrames requiere Node.js 22+ y npm.')
@@ -92,16 +101,18 @@ def main():
             checked(npm, 'ci', '--ignore-scripts', '--no-audit', '--no-fund', cwd=hf_root)
             core.run([hyperframes(), 'browser', 'ensure'], cwd=hf_root, timeout=300)
             write(stamp, npm_version + '\n')
+    if not args.legacy_only:
+        from integrations.openmontage.install_runtime import install
+        install(uv(), npm)
     location = HOME / 'config.json'
     if not location.exists():
         save(location, {'schema': 1})
     bin_dir = HOME / 'bin'
     runner = bin_dir / ('framecraft' if SHELL else 'framecraft.cmd')
-    executable = environment / ('bin/framecraft' if SHELL else 'Scripts/framecraft.exe')
     if SHELL:
-        body = f'#!/bin/sh\nexport FRAMECRAFT_HOME={shlex.quote(str(HOME))}\nexec {shlex.quote(str(executable))} "$@"\n'
+        body = f'#!/bin/sh\nexport FRAMECRAFT_HOME={shlex.quote(str(HOME))}\nexport FRAMECRAFT_RELEASE_ROOT={shlex.quote(str(target))}\nexec {shlex.quote(str(executable))} "$@"\n'
     else:
-        body = f'@echo off\nset "FRAMECRAFT_HOME={HOME}"\n"{executable}" %*\n'
+        body = f'@echo off\nset "FRAMECRAFT_HOME={HOME}"\nset "FRAMECRAFT_RELEASE_ROOT={target}"\n"{executable}" %*\n'
     replace_owned(runner, body, owned)
     if SHELL:
         runner.chmod(0o755)

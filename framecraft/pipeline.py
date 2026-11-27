@@ -87,12 +87,13 @@ def authorize(path, budget, caps, providers=None, fallback=None, regeneration=No
 
 
 def build_authorization(settings, budget, caps, providers=None, fallback=None, regeneration=None,
-                        hours=None, retry_reserve_pct=None, quality=None):
+                        hours=None, retry_reserve_pct=None, quality=None, inventory=None):
+    models = catalog() if inventory is None else inventory
     limits = {k: money(v) for k, v in caps.items()}
     providers = settings['providers'] if providers is None else providers
     if not set(providers) <= set(settings['providers']):
         raise Error('Proveedor fuera de la configuración efectiva.')
-    if (set(limits) - catalog().keys() or any(catalog()[k]['provider'] not in providers for k in limits)
+    if (set(limits) - models.keys() or any(models[k]['provider'] not in providers for k in limits)
             or any(v <= 0 for v in limits.values())):
         raise Error('Modelos o límites inválidos para la autorización.')
     budget = money(budget)

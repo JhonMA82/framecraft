@@ -1,12 +1,12 @@
 # Frame Craft
 
-Python estándar organiza proyectos, aprobaciones, ejecución y exportación. Usa un solo contrato de plan. El agente anfitrión investiga, dirige y revisa. FFmpeg e HyperFrames renderizan. Los proveedores se invocan únicamente por `providers.py` tras una reserva persistida.
+Para producciones nuevas usa Frame Craft Director → OpenMontage. El fork de trabajo instala un commit fijado con el parche en `integrations/openmontage/`. El usuario conserva sus canales, preferencias, proyectos y ledger existentes.
 
-- `core.py` define validación y escritura atómica.
-- `ledger.py` controla reservas en micro-USD con transacciones SQLite.
-- `pipeline.py` contiene checkpoints y caché. El estado de proyecto y el ledger se deben poder retomar.
-- `media.py` implementa composición y comprobaciones técnicas. Mantén los binarios sin secretos.
-- `framecraft/data/` contiene catálogos versionados. Audita contratos oficiales antes de actualizar endpoints, payloads o unidades.
-- `skills/framecraft-director` es el único punto de entrada por agente. No dupliques workflows por anfitrión.
+- `framecraft/montage.py` coordina la CLI y su autorización.
+- `framecraft/montage_worker.py` usa el entorno independiente de OpenMontage, sus esquemas, sus checkpoints, Backlot y los renderizadores.
+- `ledger.py` y `providers.py` conservan la reserva transaccional, prevención de duplicados y conciliación. Nunca pases claves a las herramientas nativas de OpenMontage por fuera del broker.
+- `pipeline.py` y las entradas CLI anteriores permiten recuperar proyectos legados.
+- `skills/framecraft-director` es la única skill visible. Recursos y contratos especializados se descubren en `montage next`.
+- `examples/native_showcase.py` compone y renderiza muestras locales mediante los pipelines nativos. No incluye claves ni gasta créditos.
 
-Gestiona Python y dependencias con uv: `pyproject.toml` declara el paquete y `uv.lock` fija la resolución. Prueba con `uv run python -m unittest discover -s tests -v`. Usa recursos locales y dobles de transporte. Mantén las pruebas de pago separadas. No registres credenciales ni reenvíes solicitudes inciertas. Revisa documentación, efectos de concurrencia y cambios al esquema con cada actualización.
+Usa `uv run --locked python -m unittest discover -s tests -v`. Los tests nativos requieren la instalación con OpenMontage. Para presupuestos usa transportes simulados. Conserva licencias y procede conforme a las [decisiones](docs/architecture/decisions.md).

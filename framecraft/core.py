@@ -192,7 +192,7 @@ def route(intent):
                 ('data-storytelling', r'estadíst|estadist|datos|gráfica'),
                 ('editorial-collage', r'editorial|noticia'), ('cinematic-documentary', r'documental|históric|historic'),
                 ('animated-story', r'cuento|historia animada'), ('premium-commercial', r'anuncio|publicidad'),
-                ('science-3d', r'ciencia|terremoto|volcán|física'), ('mystery-documentary', r'misterio')]
+                ('science-3d', r'ciencia|científic|corazón|circulación|terremoto|volcán|física'), ('mystery-documentary', r'misterio')]
     for style, pattern in patterns:
         if re.search(pattern, intent, re.I):
             return style

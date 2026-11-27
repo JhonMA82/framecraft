@@ -6,7 +6,7 @@
       "license": "AGPL-3.0"
     },
     "heygen-com/hyperframes": {
-      "commit": "8a6e87fbe86fa9289bb7c1bb9ec4595e2d72ab24",
+      "commit": "3c85fbcde6eff6218fff2542ddd7473e75eea617",
       "license": "Apache-2.0"
     },
     "remotion-dev/remotion": {
@@ -15,7 +15,7 @@
     },
     "remotion-dev/skills": {
       "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
-      "license": "Sin licencia raíz verificada"
+      "license": "Sin licencia raíz verificada; instalación local"
     },
     "FFmpeg/FFmpeg": {
       "commit": "73de9781b6319e0051249b73e7d9b4c09451edf2",
@@ -31,7 +31,7 @@
     },
     "VisualxIntelligence/motion-tools-and-skills": {
       "commit": "0d00fd179880bad18b8ce479ead8c010070496c2",
-      "license": "MIT"
+      "license": "MIT; comprobar referencias externas"
     },
     "Hmzbo/animation-skills": {
       "commit": "42dd41ec0b700999d2d013f19affa3c72333f265",
@@ -39,11 +39,11 @@
     },
     "iart-ai/motion-skills": {
       "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
-      "license": "MIT"
+      "license": "MIT (code and docs); servicio aparte"
     },
     "Vincentwei1021/video-talkcraft": {
       "commit": "57300498a46db6e55a3d824f5555265da1e5c9cd",
-      "license": "Licencia propia; uso no comercial permitido según texto"
+      "license": "Licencia propia; solo instalación local para uso personal"
     },
     "Vincentwei1021/video-shotcraft": {
       "commit": "1152363da5c824b32dba6d8a2ef7f935b677e445",
@@ -55,7 +55,7 @@
     },
     "charetterat/awesome-agent-motion-skills": {
       "commit": "643c07d28b0e372caa1b5602901739747fcd233e",
-      "license": "CC BY 4.0 para datos y texto"
+      "license": "CC BY 4.0"
     },
     "can1357/oh-my-pi": {
       "commit": "1263bcd83293946b445e0561fc49a464366f0ead",
@@ -72,6 +72,8 @@
     "hyperframes": "0.9.102",
     "gsap": "3.13.0",
     "faster-whisper": "1.2.1",
-    "whisper_small_weights": "536b0662742c02347bc0e980a01041f333bce120"
+    "whisper_small_weights": "536b0662742c02347bc0e980a01041f333bce120",
+    "remotion": "4.0.484",
+    "openmontage": "2e003e65fa99a0f329478a2c1cdcf26bc481933a"
   }
 }

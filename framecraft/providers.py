@@ -90,8 +90,8 @@ def data_uri(path, mime):
     return 'data:' + mime + ';base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
 
 
-def choose(capability, settings, auth, previous=None):
-    models = catalog()
+def choose(capability, settings, auth, previous=None, inventory=None):
+    models = catalog() if inventory is None else inventory
     ranked = [(name, model) for name, model in models.items() if model['capability'] == capability
               and model['provider'] in auth['providers'] and model['provider'] in settings['providers'] and name in auth['models'] and name != previous]
     if previous and not auth['fallback']:

@@ -1,29 +1,32 @@
-# Biblioteca creativa
+# Creative Library
 
-`framecraft styles` devuelve los 14 perfiles, sus paletas, técnica compatible, indicaciones de dirección y criterio de revisión. Los perfiles son instrucciones originales de Frame Craft. La [auditoría](architecture/upstream-audit.md) identifica las referencias y su licencia. Los ejemplos del repositorio contienen material original, una voz Flite local y escenas documentadas con fuentes públicas. En cada producción, `assets/provenance.json` mantiene la procedencia registrada.
+El catálogo local de Frame Craft selecciona grupos de recursos por estilo. `montage next ID` devuelve las rutas instaladas de skills y recetas junto a la skill original de la etapa. El agente abre los recursos relevantes y sigue las referencias locales que necesite. El usuario ve una sola skill, Frame Craft Director. Las copias de terceros se obtienen al instalar desde sus commits fijados. Sus archivos y avisos permanecen dentro de la instalación personal.
 
-| Perfil | Tratamiento inicial reutilizable |
-| --- | --- |
-| Viral Explainer | Pregunta de causa con imagen, demostración en dos pasos, efecto en el último plano. |
-| Science 3D | Tensión, falla y ondas con tres nodos. Dibuja un corte transversal cuando la geometría importa. |
-| Cinematic Documentary | Fecha y lugar en título, acercamiento al detalle, pausa al cambiar el rumbo. |
-| Editorial Collage | Fotograma contextual, cita atribuida y dato con unidad. Prueba contraste en móvil. |
-| Data Storytelling | Dos barras desde cero, mismo denominador, conclusión escrita en una frase. |
-| Animated Maps | GeoJSON autorizado, foco primero en ubicación y luego en límites relevantes. |
-| Kinetic Typography | Dos palabras contrastadas, énfasis sincronizado con el verbo de la narración. |
-| Isometric Explainer | Mantén perspectiva y escala. Entrada, proceso y salida en distintas posiciones. |
-| Ink Animation | Silueta en tinta y línea de acción separada con un único acento. |
-| Mystery Documentary | Inicia en un objeto, ordena pruebas y deja incertidumbre visible. |
-| Animated Story | Presenta propósito, obstáculo y consecuencia; mantén rasgos y dirección de mirada. |
-| Avatar Presenter | Presentador ficticio o autorizado en plano medio; corta a B-roll entre ideas. |
-| Premium Commercial | Producto en el primer plano útil, detalle que sustenta beneficio, llamada a la acción. |
-| Faceless | Alterna plano de lugar, detalle y esquema, con una idea visual por bloque de voz. |
+## Aplicar estilos
 
-## Guía para elegir técnica
+| Estilo y método | Narrativa y composición | Audio, montaje y revisión |
+| --- | --- | --- |
+| Viral Explainer · HyperFrames | Abre con un contraste visible. Aplica Talkcraft a la estructura de escenas y añade un bloque GSAP por golpe informativo. | Marca transitorios de voz, pausa para revelar el dato y controla densidad de texto. |
+| Science 3D · Remotion | Presenta forma, mecanismo y causa. Usa Manim/Three.js como técnicas opcionales, y compón diagramas, cortes o escenas parametrizadas sobre fuentes. | Narra una causa por plano; verifica leyenda, orientación, escala y flechas. La muestra del corazón es un diagrama 2D animado. |
+| Cinematic Documentary · OpenMontage | Parte de la pregunta temática del pipeline documental. Define capa de archivo, recorrido y contrapunto visual. Consulta los movimientos de profundidad de Shotcraft. | Sintetiza la voz y añade una cama sutil. Marca reconstrucciones, evita ruido que tape voz y revisa la secuencia cronológica. |
+| Editorial Collage · Hybrid | Monta medio contextual con rótulo editorial y fuente. Pasa de dato aislado a escala comparable. | Deja tiempo de lectura. Emplea golpes sonoros sobrios y atribuye cifras y periodos en pantalla. |
+| Data Storytelling · Remotion | Utiliza BarChart, LineChart u otro componente de OpenMontage. Escala común, referencia estable y unidades desde el primer gráfico. | Sincroniza entradas de ejes y datos con la narración. Comprueba cero/denominador y legibilidad móvil. |
+| Animated Maps · Remotion | Carga geometría autorizada, fija proyección y encuadre. Usa técnicas oficiales de mapas donde el proyecto lo permita. | Anima ubicación y recorrido, mantén un total estable de fotogramas y comprueba polígonos, escala y rótulos. |
+| Kinetic Typography · HyperFrames | Alterna frase breve, silencio y resolución. Selección de ritmo según Talkcraft y Motionmaxxing. Usa el bloque hw-title adaptado y capas GSAP. | Haz coincidir entradas con acentos de la voz. Comprueba bordes, contraste, permanencia y composición en pausas. |
+| Isometric Explainer · Remotion | Congela punto de vista y separa sistemas por profundidad. Emplea escenas Three.js o diagramas isométricos si aportan semántica. | Conserva la relación entrada → proceso → salida. Usa paneo o máscara cuando cambie el foco. |
+| Ink Animation · HyperFrames | Reproduce gesto con contornos vectoriales, dibujos de recorrido y un acento. Anima contacto antes que el relleno. | El trazo debe conservar peso y legibilidad entre poses; el sonido acentúa la aparición. |
+| Mystery Documentary · OpenMontage | Ordena objeto, evidencia e hipótesis; aplica profundidad y transición Shotcraft. | Controla el silencio, identifica recreaciones y diferencia incertidumbre de hecho. |
+| Animated Story · OpenMontage | Define objetivo, obstáculo, giro y final. Mantén silueta de personaje, escala y utilería. Usa Motion Canvas/Three.js como técnica según la escena. | Sincroniza acciones y golpes; comprueba orientación, gesto y continuidad. |
+| Avatar Presenter · OpenMontage | Sujeta el personaje a captura o avatar autorizado. Alterna plano medio frontal, recurso contextual y retorno. Consulta Avatar Skills para dirección de cámara, B-roll y voz. | Revisa labios, dicción, presencia y montaje del B-roll. La muestra usa ilustración animada por volumen de voz. |
+| Premium Commercial · HyperFrames | Al principio se ve el producto. Demuestra uno o dos beneficios por acción y reserva el mayor contraste para la marca. | La calidad del movimiento y la sincronía deben responder a la promesa; usa revisión de Motionmaxxing y Shotcraft. |
+| Faceless · Hybrid | Conecta cada frase con plano de lugar, detalle, archivo o esquema. La continuidad la da la voz y una gramática visual constante. | Retira recursos ambiguos, comprueba originalidad, ritmo y derechos de montaje. |
 
-- Usa un dato validado para cada gráfico. Diseña titulares que identifiquen el hallazgo y textos secundarios que expliquen la unidad.
-- Aplica un hook verificable. Si es relato, presenta un objetivo o un obstáculo temprano. Si es educativo, formula la pregunta en términos observables.
-- Reserva movimiento de cámara para cambios de atención. Da al ojo tiempo de leer los rótulos y reserva la parte inferior para subtítulos.
-- Mantén luz, paleta y tipo constantes entre planos del mismo espacio. Etiqueta recreaciones periodísticas o históricas cuando puedan confundirse con archivo.
-- La voz manda en la mezcla. Usa efectos para acentuar conceptos, evita superponer gestos sonoros y distingue los derechos de voz, música, tipografía y metraje.
-- Antes de aprobar, revisa fotogramas en escala móvil, continuidad, cortes, voz y lectura. Las referencias se usan para estudiar ritmo, dirección de arte y composición.
+## Recursos ejecutables y procedencia
+
+- HyperFrames Registry incorpora composición, HTML y lock. La muestra tipográfica adapta el texto del bloque `hw-title`, localiza GSAP y monta el bloque sobre un timeline original. El lock y el checksum registran el archivo descargado.
+- Remotion de OpenMontage acepta componentes nativos y authoring personalizado. `recipes/visual-sequences.tsx` es una receta original parametrizada para fixtures. La reutilización de mapas en la muestra proviene de d3-geo, topojson-client y world-atlas del composer nativo.
+- Agentic Video Foundry y Avatar Skills se cargan en contexto cuando aplican. Sus recomendaciones no pueden iniciar pagos ni acceder a cuentas por fuera del broker.
+- Talkcraft se instala únicamente para lectura privada siguiendo su licencia, sin incorporar código o recursos a la distribución pública. Motionmaxxing, Shotcraft y Animation Skills se leen como instrucciones operativas. Las muestras demuestran técnicas de este conjunto, no ejecución de todos sus scripts.
+- El catálogo Awesome Agent Motion Skills permite buscar capacidades adicionales. Las licencias de las páginas externas se comprueban por separado.
+
+La [matriz](architecture/upstream-integration-matrix.md) identifica origen, ruta de acceso y límites de cada recurso.

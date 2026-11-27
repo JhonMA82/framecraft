@@ -1,0 +1,6 @@
+{
+  "native-flux": {"provider":"fal","endpoint":"blackforestlabs/flux-3/text-to-image","capability":"image","output":"images","quality":5,"latency":"medium","units":"image","tool":"flux3_fal_image","model":"flux-3-image","operation":"generate"},
+  "native-flux-edit": {"provider":"fal","endpoint":"blackforestlabs/flux-3/edit-image","capability":"image-edit","output":"images","quality":5,"latency":"medium","units":"image","tool":"flux3_fal_image","model":"flux-3-image","operation":"edit"},
+  "native-kling": {"provider":"fal","endpoint":"fal-ai/kling-video/o3/standard/text-to-video","capability":"video","output":"video","quality":5,"latency":"long","units":"video-seconds","tool":"kling_o3_fal_video","model":"kling-o3-standard","operation":"text_to_video"},
+  "native-kling-motion": {"provider":"fal","endpoint":"fal-ai/kling-video/o3/standard/image-to-video","capability":"image-video","output":"video","quality":5,"latency":"long","units":"video-seconds","tool":"kling_o3_fal_video","model":"kling-o3-standard","operation":"image_to_video"}
+}
