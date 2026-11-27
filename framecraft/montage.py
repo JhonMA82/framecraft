@@ -8,7 +8,7 @@ import time
 from uuid import uuid4
 
 from .core import Error, HOME, config, digest, event, identifier, local_path, native_env, project_lock, read, save
-from . import pipeline
+from . import pipeline, native_creative
 
 PIN = '2e003e65fa99a0f329478a2c1cdcf26bc481933a'
 RENDERERS = ('hyperframes', 'remotion', 'ffmpeg')
@@ -109,23 +109,16 @@ def batch_members(scope):
     return result
 
 
-def resolve_resources(style):
+def resolve_resources(style=None, stage=None):
     catalogue = read(Path(__file__).parent / 'data' / 'creative-index.json')
-    resource_dir = HOME / 'creative'
-    result = []
-    for item in catalogue:
-        if style in item['styles'] or '*' in item['styles']:
-            path = local_path(resource_dir, item['id'])
-            if path.is_dir():
-                result.append({'id': item['id'], 'checkout': str(path),
-                               'resources': [str(local_path(path, f)) for f in item['files']]})
-    return result
+    return native_creative.resolve(HOME, catalogue, style, stage)
 
 
 def select_stage(path, project):
     info = worker('next', {'id': path.name, 'pipeline': project['montage']['pipeline']}, path.parent)
+    resources = resolve_resources(project['settings']['style'], info.get('stage'))
     return info | {'agent_guide': str(location() / 'AGENT_GUIDE.md'),
-                   'creative': resolve_resources(project['settings']['style'])}
+                   'creative': resources['groups'], 'creative_issues': resources['issues']}
 
 
 def receipt(path, project, stage):
@@ -178,11 +171,12 @@ def dispatch(argv):
     board.add_argument('--serve', action='store_true')
     commands.add_parser('doctor')
     commands.add_parser('models')
+    commands.add_parser('creative-doctor')
     batch = commands.add_parser('batch')
     batch.add_argument('intents', type=Path)
     batch.add_argument('--channel')
     batch.add_argument('--group')
-    for op in ('next', 'authorize', 'submit', 'approve', 'render', 'inspect', 'registry', 'tool', 'invalidate', 'generate', 'state', 'studio', 'switch-renderer'):
+    for op in ('next', 'authorize', 'submit', 'approve', 'render', 'inspect', 'registry', 'tool', 'invalidate', 'generate', 'state', 'studio', 'switch-renderer', 'creative-use'):
         sub = commands.add_parser(op)
         sub.add_argument('id')
         if op == 'authorize':
@@ -196,7 +190,7 @@ def dispatch(argv):
             sub.add_argument('--no-regeneration', action='store_true')
         if op == 'switch-renderer':
             sub.add_argument('renderer', choices=RENDERERS)
-        if op in {'submit', 'tool', 'generate'}:
+        if op in {'submit', 'tool', 'generate', 'creative-use'}:
             sub.add_argument('data', type=Path)
         if op == 'invalidate':
             sub.add_argument('stage')
@@ -205,7 +199,9 @@ def dispatch(argv):
     args = parser.parse_args(argv)
     op = args.command
     if op == 'doctor':
-        return worker('doctor')
+        return worker('doctor') | {'creative_issues': resolve_resources()['issues']}
+    if op == 'creative-doctor':
+        return resolve_resources()
     if op == 'models':
         return {'usable': inventory(), 'upstream': worker('models')}
     if op == 'batch':
@@ -311,12 +307,17 @@ def dispatch(argv):
                                   'renderers': args.renderer or sorted({item['montage']['renderer'] for item in members})}
             pipeline.project_ledger(path, project).bind_policy(auth)
             return auth
-        stage = select_stage(path, project)['stage']
+        stage_info = select_stage(path, project)
+        stage = stage_info['stage']
+        if op == 'creative-use':
+            return {'recorded': native_creative.record_usage(path, stage, stage_info['creative'], read(args.data))}
         record = policy(path, project)
         request = {'id': args.id, **project['montage'], 'stage': stage, 'scope': project['scope'],
                    'cost': snapshot(path, project), 'settings': project['settings']}
         if stage:
             request['receipt'] = receipt(path, project, stage)
+        if stage == 'publish' and op == 'submit':
+            request['cost_report'] = pipeline.project_ledger(path, project).report(path.name)
         if op == 'switch-renderer':
             current = project['montage']['renderer']
             if args.renderer == current:
@@ -344,7 +345,10 @@ def dispatch(argv):
                 return generate(path, project, stage, read(args.data), record)
             finally:
                 save(path / 'cost-report.json', pipeline.project_ledger(path, project).report(path.name))
-        return worker(op, request, path.parent)
+        result = worker(op, request, path.parent)
+        if op in {'render', 'registry', 'tool'}:
+            native_creative.record_tool(path, stage, op, request, result)
+        return result
 
 
 def inventory():

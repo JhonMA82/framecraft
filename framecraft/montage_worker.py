@@ -128,6 +128,15 @@ def render(checkpoint, projects, directory, req, manifest):
     if edit['render_runtime'] != req['renderer']:
         raise ValueError('El montaje intenta cambiar el renderizador autorizado.')
     output = directory / 'renders' / 'candidate.mp4'
+    # Do not allow a failed rerender to leave an approvable stale report.
+    import time
+    stale = [output, *(directory/'artifacts'/name for name in ('render_report.json','technical_review.json','native_review.json'))]
+    if any(item.exists() for item in stale):
+        history = directory/'history'/f'rerender-{time.time_ns()}'
+        history.mkdir(parents=True)
+        for item in stale:
+            if item.exists():
+                item.replace(history/item.name)
     edit = json.loads(json.dumps(edit))
     component_cuts(edit)
     audio = edit.get('metadata', {}).get('framecraft_audio')
@@ -153,7 +162,7 @@ def render(checkpoint, projects, directory, req, manifest):
         query['subtitle_path'] = str(inside(directory, subtitles))
     if req['renderer'] == 'hyperframes':
         query['workspace_path'] = str(directory / 'hyperframes')
-        query['quality'] = 'draft'
+        query['quality'] = 'high'
         if audio or subtitles:
             raise ValueError('En HyperFrames coloca las pistas y los subtítulos en la composición HTML.')
     if edit.get('bespoke') and req['renderer'] == 'remotion':
@@ -188,14 +197,20 @@ def inspect_candidate(directory, req):
         raise ValueError('El render no cumple el perfil esperado. '
                          f'Observado: {video["width"]}x{video["height"]}, {video["avg_frame_rate"]} FPS, '
                          f'{duration:.3f}s, {video["codec_name"]}.')
-    subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', str(output), '-f', 'null', '-'],
-                   check=True, capture_output=True)
+    assets = json.loads((directory/'artifacts/asset_manifest.json').read_text())['assets']
+    edit = json.loads((directory/'artifacts/edit_decisions.json').read_text())
+    technical = native_delivery.inspect(directory, output, metadata, duration, assets, edit)
+    emit_artifacts(directory, {'technical_review': technical})
+    if not technical['passed']:
+        raise ValueError('Validación técnica pendiente: ' + '; '.join(technical['errors'] + technical['warnings']))
+    technical['review_frames'] = native_delivery.extract_review_frames(directory, output, duration)
+    emit_artifacts(directory, {'technical_review': technical})
     media = {
         'version': '1.0', 'outputs': [{'path': 'renders/candidate.mp4', 'format': 'mp4',
                                       'resolution': f'{video["width"]}x{video["height"]}',
                                       'duration_seconds': float(metadata['format']['duration'])}],
         'metadata': {'renderer': req['renderer'], 'technical_observations': metadata,
-                     'candidate_sha256': checksum(output)},
+                     'candidate_sha256': checksum(output), 'framecraft_quality': technical},
     }
     emit_artifacts(directory, {'render_report': media})
     native = directory/'artifacts/native_review.json'
@@ -248,8 +263,20 @@ def recover_delivery(checkpoint, projects, directory, project_id):
     expected = report.get('metadata', {}).get('candidate_sha256')
     final = directory/'renders/final.mp4'
     candidate = directory/'renders/candidate.mp4'
-    if not final.exists() and expected and candidate.is_file() and expected == checksum(candidate):
+    if not expected:
+        raise ValueError('El checkpoint de composición no contiene el hash aprobado.')
+    if final.exists():
+        if checksum(final) != expected:
+            raise ValueError('El vídeo final cambió después de su aprobación; reabre compose.')
+    elif candidate.is_file() and expected == checksum(candidate):
         promote(candidate, final)
+    else:
+        raise ValueError('Falta el candidato aprobado; reabre compose.')
+    # Recuperar artefactos si hubo una interrupción entre checkpoint y escritura.
+    emit_artifacts(directory, current['artifacts'])
+    creative = report.get('metadata', {}).get('framecraft_creative_observations')
+    if creative:
+        emit_artifacts(directory, {'creative_observations': creative})
 
 
 def promote(candidate, target):
@@ -338,6 +365,10 @@ def dispatch(op, req, checkout):
                 if artifact.isidentifier() and source.exists():
                     source.replace(history/f'{stage_name}-{source.name}')
             path.replace(history / path.name)
+        if 'compose' in stages[index:] or 'publish' in stages[index:]:
+            bundle = directory/'production-manifest.json'
+            if bundle.exists():
+                bundle.replace(history/bundle.name)
         if 'compose' in stages[index:]:
             for name in ('candidate.mp4','final.mp4'):
                 target = directory/'renders'/name
@@ -361,6 +392,10 @@ def dispatch(op, req, checkout):
     if stage == 'publish':
         if artifacts != {'local_export': True} or not (directory/'renders/final.mp4').is_file():
             raise ValueError('Solo se admite una exportación local del MP4 revisado.')
+        completed = checkpoint.read_checkpoint(PROJECTS_DIR, project_id, 'compose')
+        expected = completed['artifacts']['render_report']['metadata']['candidate_sha256']
+        recover_delivery(checkpoint, PROJECTS_DIR, directory, project_id)
+        native_delivery.package(directory, expected, req['cost_report'])
         artifacts = {'publish_log': {'version': '1.0', 'entries': [
             {'platform': 'local', 'status': 'exported', 'timestamp': datetime.now(timezone.utc).isoformat(),
              'export_path': 'renders/final.mp4'}]}}
@@ -377,6 +412,7 @@ def dispatch(op, req, checkout):
             if not inside(directory, item['path']).is_file():
                 raise ValueError(f'Insumo no disponible: {item["id"]}.')
     rubric = artifacts.pop('creative_observations', None)
+    reviewed_hash = artifacts.pop('review_candidate_sha256', None)
     if stage == 'compose':
         final = directory/'renders'/'candidate.mp4'
         if not final.is_file() or not isinstance(artifacts.get('final_review'), dict):
@@ -384,8 +420,15 @@ def dispatch(op, req, checkout):
         review = artifacts['final_review']
         if review.get('status') != 'pass' or review.get('issues_found'):
             raise ValueError('La revisión aún tiene pendientes.')
-        if rubric is None and op == 'approve':
-            rubric = json.loads((directory/'artifacts/creative_observations.json').read_text())
+        if inside(directory, review['output_path']) != final.resolve():
+            raise ValueError('La revisión señala un archivo distinto del candidato.')
+        if op == 'approve':
+            prior = artifacts['render_report']['metadata']
+            reviewed_hash = prior['candidate_sha256']
+            if rubric is None:
+                rubric = prior['framecraft_creative_observations']
+        if reviewed_hash != checksum(final):
+            raise ValueError('La revisión no corresponde al hash del candidato actual.')
         dimensions = {'narrativa','hook','arte','legibilidad','ritmo','animacion','transiciones','sonido','continuidad','sincronia'}
         if (not isinstance(rubric, dict) or set(rubric) != dimensions
                 or any(not isinstance(item, dict) or type(item.get('score')) is not int
@@ -394,12 +437,14 @@ def dispatch(op, req, checkout):
                        for item in rubric.values())):
             raise ValueError('La revisión creativa necesita notas por dimensión y alcanzar el umbral autorizado.')
         observations = review.get('checks', {}).get('visual_spotcheck', {})
-        frame_paths = observations.get('frame_paths', [])
-        if len(set(frame_paths)) < 4 or not all(inside(directory, p).is_file() for p in frame_paths):
-            raise ValueError('La revisión requiere cuatro fotogramas existentes y distintos del proyecto.')
         artifacts['render_report'] = json.loads((directory/'artifacts/render_report.json').read_text())
-        if artifacts['render_report']['metadata']['candidate_sha256'] != checksum(final):
+        render_metadata = artifacts['render_report']['metadata']
+        technical = render_metadata['framecraft_quality']
+        if (render_metadata['candidate_sha256'] != reviewed_hash or
+                technical['candidate_sha256'] != reviewed_hash or not technical['passed']):
             raise ValueError('El archivo cambió después de la validación técnica.')
+        native_delivery.verify_review_frames(directory, observations, technical['review_frames'])
+        render_metadata['framecraft_creative_observations'] = rubric
         for output in artifacts['render_report']['outputs']:
             output['path'] = 'renders/final.mp4'
     for artifact, data in artifacts.items():
@@ -421,6 +466,9 @@ def dispatch(op, req, checkout):
 def main():
     checkout = Path(sys.argv[1])
     sys.path.insert(0, str(checkout))
+    sys.path.insert(1, str(Path(__file__).resolve().parent))
+    global native_delivery
+    import native_delivery
     try:
         response = dispatch(sys.argv[2], json.load(sys.stdin), checkout)
     except (ValueError, OSError, TypeError, KeyError, subprocess.SubprocessError) as exc:

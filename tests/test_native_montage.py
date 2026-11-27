@@ -110,6 +110,40 @@ class OpenMontageIntegration(unittest.TestCase):
         result = self.call('render')
         self.assertTrue(Path(result['candidate']).is_file())
         self.assertEqual(result['render_report']['metadata']['renderer'],'ffmpeg')
+        technical = result['render_report']['metadata']['framecraft_quality']
+        self.assertTrue(technical['passed'])
+        paths = [row['path'] for row in technical['review_frames'][:4]]
+        # Synthetic review verifies the gate, not creative quality.
+        review = V | {'output_path':'renders/candidate.mp4','status':'pass','issues_found':[],
+                      'checks':{'technical_probe':{},'visual_spotcheck':{'frames_sampled':4,'frame_paths':paths},
+                                'audio_spotcheck':{},'promise_preservation':{},'subtitle_check':{}}}
+        rubric = {name:{'score':5,'evidence':'Fixture técnico: revisión sintética de prueba'} for name in
+                  ('narrativa','hook','arte','legibilidad','ritmo','animacion','transiciones','sonido','continuidad','sincronia')}
+        with self.assertRaisesRegex(Error,'hash'):
+            self.submit(final_review=review, creative_observations=rubric, review_candidate_sha256='0'*64)
+        self.submit(final_review=review, creative_observations=rubric,
+                    review_candidate_sha256=technical['candidate_sha256'])
+        self.assertEqual(self.call('next')['stage'],'publish')
+        self.submit(local_export=True)
+        manifest = read(self.project/'production-manifest.json')
+        self.assertEqual(manifest['video_sha256'],technical['candidate_sha256'])
+        self.assertIsNone(self.call('next')['stage'])
+        for name in manifest['files']:
+            self.assertTrue((self.project/name).is_file(), name)
+
+    def test_native_profile_routes_and_resource_resolution(self):
+        from framecraft.core import styles
+        self.assertEqual(set(styles()), set(montage.ROUTES))
+        for style, (expected_pipeline, expected_renderer) in montage.ROUTES.items():
+            with self.subTest(style=style):
+                name = self.id+'-'+style
+                result = montage.dispatch(['start', name, 'Prueba de selección de perfil', '--style', style])
+                self.assertEqual(result['pipeline'],expected_pipeline)
+                self.assertEqual(result['renderer'],expected_renderer)
+                self.assertTrue(result['stage'])
+                resources = montage.resolve_resources(style, 'proposal')
+                self.assertFalse(resources['issues'])
+                self.assertTrue(resources['groups'])
 
     def test_actual_native_model_contract_and_simulated_billing(self):
         self.start()

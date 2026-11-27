@@ -7,6 +7,7 @@ import tempfile
 
 from framecraft.core import HOME, Error, file_hash, native_env, read, run, save, write
 from framecraft.montage import PIN
+from framecraft.native_creative import checkout_path, resolve
 
 HERE = Path(__file__).parent
 OPENMONTAGE = 'https://github.com/OpenMontageInc/OpenMontage'
@@ -69,9 +70,13 @@ def install(uv, npm):
         command(npm, 'ci', '--ignore-scripts', '--no-audit', '--no-fund', cwd=composer)
         command(npm, 'exec', '--offline', '--', 'remotion', 'browser', 'ensure', cwd=composer)
         write(stamp, lock + '\n')
-    for item in read(HERE.parents[1] / 'framecraft/data/creative-index.json'):
-        # Preserve sibling references needed by the checked-out Agent Skills.
+    catalogue = read(HERE.parents[1] / 'framecraft/data/creative-index.json')
+    for item in catalogue:
+        # Versioned checkouts preserve previous revisions and user changes.
         paths = sorted({str(Path(f).parent) if '/' in f else f for f in item['files']})
-        checkout(HOME / 'creative' / item['id'], item['repository'], item['commit'], paths)
+        checkout(checkout_path(HOME, item), item['repository'], item['commit'], paths)
+    problems = resolve(HOME, catalogue)['issues']
+    if problems:
+        raise Error('Biblioteca creativa incompleta: ' + str(problems))
 
     save(HOME / 'openmontage-runtime.json', {'commit': PIN, 'checkout': target.name, 'patch_sha256': file_hash(patch)})

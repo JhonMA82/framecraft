@@ -18,6 +18,8 @@ El agente llama a los siguientes comandos y prepara los archivos intermedios. En
 | Aprobar una propuesta interactiva | `montage approve ID` |
 | Consultar storyboard y estado | `montage backlot ID` o `montage state ID` |
 | Obtener un bloque oficial | `montage registry ID BLOQUE` |
+| Diagnosticar recursos creativos | `montage creative-doctor` |
+| Registrar aplicación de conocimiento | `montage creative-use ID ARCHIVO.json` |
 | Crear recursos | `montage generate ID ARCHIVO` |
 | Renderizar y validar | `montage render ID` y `montage inspect ID` |
 | Revisar una composición | `montage studio ID` |
@@ -26,7 +28,7 @@ El agente llama a los siguientes comandos y prepara los archivos intermedios. En
 
 Prefija cada comando con `framecraft`. El lote crea proyectos con un mismo canal y ledger compartido. Autoriza una vez desde el ID devuelto como `authorize_from`. El límite acumulado se aplica a todas sus solicitudes. El agente no repite los gastos ya reservados para el mismo recurso de un proyecto.
 
-La exportación aprobada está en `renders/final.mp4`. El checkpoint de salida puede ser un registro de exportación local. Usa Backlot para monitorear. Los Studios permiten inspeccionar y editar los artefactos dentro del proyecto. Los artefactos no se exponen como un editor web propio. Si se interrumpe una ejecución, `montage next` lee los checkpoints reales de OpenMontage y preserva el ledger. La renderización puede repetirse con el mismo montaje y recursos.
+La exportación aprobada está en `renders/final.mp4`. El paso de salida local comprueba el hash aprobado y genera `production-manifest.json`, portada, guion, descripción, storyboard, fuentes, procedencia, coste, calidad y SRT cuando corresponda. Un proyecto no completa este paso si falta el paquete. Usa Backlot para monitorear. Los Studios permiten inspeccionar y editar los artefactos dentro del proyecto. Los artefactos no se exponen como un editor web propio. Si se interrumpe una ejecución, `montage next` lee los checkpoints reales de OpenMontage y preserva el ledger. La renderización puede repetirse con el mismo montaje y recursos.
 
 ## Referencias
 

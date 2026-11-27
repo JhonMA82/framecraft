@@ -239,7 +239,9 @@ def main():
     args=parser.parse_args()
     path=prepare(args)
     result=dispatch(['render',args.id])
-    print(json.dumps({'project':str(path),'candidate':result['candidate']},ensure_ascii=False))
+    print(json.dumps({'project':str(path),'candidate':result['candidate'],
+                      'review_candidate_sha256':result['render_report']['metadata']['candidate_sha256'],
+                      'review_frames':result['render_report']['metadata']['framecraft_quality']['review_frames']},ensure_ascii=False))
 
 if __name__=='__main__':
     main()

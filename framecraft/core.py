@@ -188,11 +188,19 @@ def styles():
 
 
 def route(intent):
-    patterns = [('avatar', r'avatar|presentador'), ('animated-maps', r'mapa|geograf'),
-                ('data-storytelling', r'estadíst|estadist|datos|gráfica'),
-                ('editorial-collage', r'editorial|noticia'), ('cinematic-documentary', r'documental|históric|historic'),
-                ('animated-story', r'cuento|historia animada'), ('premium-commercial', r'anuncio|publicidad'),
-                ('science-3d', r'ciencia|científic|corazón|circulación|terremoto|volcán|física'), ('mystery-documentary', r'misterio')]
+    patterns = [('faceless', r'faceless|sin presentador|sin rostro'),
+                ('avatar', r'avatar|presentador|talking.head'),
+                ('kinetic-typography', r'tipograf[ií]a cin[eé]tica|kinetic typography|texto cin[eé]tico'),
+                ('ink-animation', r'animaci[oó]n en tinta|ink animation|dibujo progresivo'),
+                ('isometric-explainer', r'isom[eé]tric|isometric|vista explosionada'),
+                ('animated-maps', r'mapa|geograf|animated map'),
+                ('mystery-documentary', r'misterio|mystery'),
+                ('editorial-collage', r'editorial|noticia|collage'),
+                ('data-storytelling', r'estad[ií]st|datos|gr[aá]fica|data storytelling'),
+                ('animated-story', r'cuento|historia animada|animated story'),
+                ('premium-commercial', r'anuncio|publicidad|commercial'),
+                ('cinematic-documentary', r'documental|hist[oó]ric|documentary'),
+                ('science-3d', r'ciencia|cient[ií]fic|coraz[oó]n|circulaci[oó]n|terremoto|volc[aá]n|f[ií]sica|science')]
     for style, pattern in patterns:
         if re.search(pattern, intent, re.I):
             return style

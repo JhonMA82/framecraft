@@ -45,4 +45,4 @@ La preparación de proyectos nuevos y series usa `montage start` o `montage batc
 - [Contratos de ejecución](docs/architecture/runtime-contracts.md)
 - [Auditoría](docs/architecture/upstream-audit.md), [integraciones](docs/architecture/upstream-integration-matrix.md) e [informe de entrega](docs/delivery-report.md)
 
-Ejecuta `uv run --locked python -m unittest discover -s tests -v`. Las pruebas nativas se habilitan cuando `FRAMECRAFT_HOME` apunta a una instalación completa. El programa `examples/native_showcase.py` genera las muestras locales con los renderizadores instalados. Los tests de proveedores comerciales utilizan respuestas simuladas.
+Ejecuta `uv run --locked python -m unittest discover -s tests -v`. Para aceptación de ingeniería estricta sin APIs de pago, ejecuta `uv run --locked python scripts/acceptance.py`; falla si faltan los runtimes o se omiten pruebas. Las pruebas nativas se habilitan cuando `FRAMECRAFT_HOME` apunta a una instalación completa. El programa `examples/native_showcase.py` genera las muestras locales con los renderizadores instalados. Los tests de proveedores comerciales utilizan respuestas simuladas.
