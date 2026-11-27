@@ -1,0 +1,255 @@
+{
+  "viral-explainer": {
+    "name": "Viral Explainer",
+    "use": "Explicación",
+    "direction": "Abre con una anomalía que se vea. Usa una pregunta concreta, dos demostraciones y una frase de cierre.",
+    "techniques": [
+      "diagram",
+      "title",
+      "image"
+    ],
+    "review": "Exige una respuesta visible en cada corte y legibilidad del hook.",
+    "palette": [
+      "#11172A",
+      "#35F2C5",
+      "#F6FBFF"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "science-3d": {
+    "name": "Science 3D",
+    "use": "Ciencia",
+    "direction": "Mantén orientación y escala entre planos. Muestra corte transversal y flechas causales. Rotula esquemas sin escala.",
+    "techniques": [
+      "diagram",
+      "image-video",
+      "chart"
+    ],
+    "review": "Comprueba el orden causal y que las flechas apunten al elemento correcto.",
+    "palette": [
+      "#0C1A25",
+      "#FDC05D",
+      "#F9F2DB"
+    ],
+    "example": "examples/science.json",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "cinematic-documentary": {
+    "name": "Cinematic Documentary",
+    "use": "Historia",
+    "direction": "Combina establecimiento, detalle material y regreso al espacio. Usa fecha o lugar verificable y pausa en el punto de giro.",
+    "techniques": [
+      "external",
+      "image-video",
+      "diagram"
+    ],
+    "review": "Identifica recreaciones visuales y comprueba fechas, cronología y derechos de archivo.",
+    "palette": [
+      "#201811",
+      "#D8A46A",
+      "#F5EADC"
+    ],
+    "example": "examples/history.json",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "editorial-collage": {
+    "name": "Editorial Collage",
+    "use": "Noticias",
+    "direction": "Jerarquiza titular, cita y dato. Usa recortes de archivo solo con licencia y encuadra la atribución cerca.",
+    "techniques": [
+      "external",
+      "chart",
+      "image"
+    ],
+    "review": "Verifica atribución, periodo y legibilidad. Separa estimaciones de hechos.",
+    "palette": [
+      "#2F151E",
+      "#FF907C",
+      "#FFF6E7"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "data-storytelling": {
+    "name": "Data Storytelling",
+    "use": "Estadísticas",
+    "direction": "Expón un hallazgo por plano. Etiqueta unidad y denominador. Mantén escala constante y barras con cero.",
+    "techniques": [
+      "chart",
+      "diagram",
+      "title"
+    ],
+    "review": "Comprueba fuente, precisión, escala y distinción entre cifras absolutas y porcentajes.",
+    "palette": [
+      "#102235",
+      "#8FE2F8",
+      "#FAFAFC"
+    ],
+    "example": "examples/editorial.json",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "animated-maps": {
+    "name": "Animated Maps",
+    "use": "Geografía",
+    "direction": "Enseña localización antes del detalle. Usa polígonos WGS84, márgenes y colores que distingan sin ocultar límites.",
+    "techniques": [
+      "map",
+      "diagram"
+    ],
+    "review": "Abre el GeoJSON y comprueba fronteras, orientación y que el mapa no recorte la zona relevante.",
+    "palette": [
+      "#112A29",
+      "#A4EB9A",
+      "#F7FDF2"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "kinetic-typography": {
+    "name": "Kinetic Typography",
+    "use": "Narración",
+    "direction": "Reserva movimiento para verbos y cifras. Presenta un bloque breve por golpe de voz y conserva márgenes.",
+    "techniques": [
+      "title",
+      "diagram"
+    ],
+    "review": "Comprueba coincidencia entre énfasis verbal y visual, y lectura sin pausar.",
+    "palette": [
+      "#1D1333",
+      "#EFA4FF",
+      "#FBF4FF"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "isometric-explainer": {
+    "name": "Isometric Explainer",
+    "use": "Ingeniería",
+    "direction": "Fija un ángulo isométrico y separa sistemas por color. Anima entrada, proceso y salida en orden.",
+    "techniques": [
+      "diagram",
+      "image",
+      "image-video"
+    ],
+    "review": "Verifica qué cambia y qué permanece fijo entre escenas.",
+    "palette": [
+      "#192431",
+      "#A6CAFC",
+      "#F3F6FE"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "ink-animation": {
+    "name": "Ink Animation",
+    "use": "Ilustración",
+    "direction": "Usa fondo de papel, líneas oscuras y un acento. Revela primero la silueta y deja respirar espacios vacíos.",
+    "techniques": [
+      "image",
+      "image-video",
+      "diagram"
+    ],
+    "review": "Comprueba trazo consistente, contraste y que no desaparezcan etiquetas.",
+    "palette": [
+      "#322922",
+      "#FFBF99",
+      "#FFF5DE"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "mystery-documentary": {
+    "name": "Mystery Documentary",
+    "use": "Investigación",
+    "direction": "Avanza de evidencia a hipótesis. Usa detalle y corte seco, preserva legibilidad en sombras.",
+    "techniques": [
+      "external",
+      "image-video",
+      "chart"
+    ],
+    "review": "Identifica teatralizaciones y niveles de certeza. Evita música que impida oír la voz.",
+    "palette": [
+      "#171728",
+      "#C9AFFF",
+      "#F6F1FB"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "animated-story": {
+    "name": "Animated Story",
+    "use": "Cuento",
+    "direction": "Define silueta, vestuario y paleta por personaje. Repite rasgos constantes y cambia poses entre acción y reacción.",
+    "techniques": [
+      "image",
+      "image-video",
+      "video",
+      "diagram"
+    ],
+    "review": "Comprueba continuidad de silueta, dirección de mirada y desenlace.",
+    "palette": [
+      "#29204A",
+      "#F9B55B",
+      "#FDF6EA"
+    ],
+    "example": "examples/story.json",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "avatar": {
+    "name": "Avatar Presenter",
+    "use": "Presentadores",
+    "direction": "Compón un plano medio con espacio para subtítulos. Corta a B-roll al cambiar de idea. Usa identidad autorizada.",
+    "techniques": [
+      "avatar",
+      "image-video",
+      "external"
+    ],
+    "review": "Revisa labios, mirada, identidad, cortes y dicción.",
+    "palette": [
+      "#0F253A",
+      "#7FDAE8",
+      "#F5FAFF"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "premium-commercial": {
+    "name": "Premium Commercial",
+    "use": "Publicidad",
+    "direction": "Presenta el producto temprano. Un movimiento limpio de cámara por plano. Reserva contraste máximo para marca y acción.",
+    "techniques": [
+      "video",
+      "image-video",
+      "image",
+      "title"
+    ],
+    "review": "Revisa fidelidad del producto, identidad de marca y demostrabilidad de las afirmaciones.",
+    "palette": [
+      "#25191D",
+      "#F3BC8D",
+      "#FFF6EF"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  },
+  "faceless": {
+    "name": "Faceless",
+    "use": "Sin presentador",
+    "direction": "Alterna B-roll contextual, detalles y gráficos. Asigna a cada plano una relación directa con lo que dice la voz.",
+    "techniques": [
+      "external",
+      "image-video",
+      "chart",
+      "diagram"
+    ],
+    "review": "Comprueba continuidad de narración y que el B-roll no genere interpretaciones erróneas.",
+    "palette": [
+      "#151D28",
+      "#B9E98D",
+      "#F8FBF3"
+    ],
+    "example": "docs/creative-library.md",
+    "license": "Texto original de Frame Craft para uso privado"
+  }
+}

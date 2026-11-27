@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "title": "La escala cambia la historia",
+  "style": "data-storytelling",
+  "audience": "Público general",
+  "hook": "Here is an example using made up data. Both columns show counts from the same number of observations.",
+  "direction": "Dos planos con rótulos en español. Voz sintética de prueba en inglés.",
+  "scenes": [
+    {
+      "id": "ports",
+      "title": "Un mismo denominador",
+      "speech": "Here is an example using made up data. Both columns show counts from the same number of observations.",
+      "technique": "chart",
+      "transition": "dip",
+      "sources": [],
+      "bars": [
+        {
+          "label": "Grupo A",
+          "value": 42
+        },
+        {
+          "label": "Grupo B",
+          "value": 67
+        }
+      ],
+      "unit": "Ejemplo ficticio · casos de 100",
+      "illustrative": true
+    },
+    {
+      "id": "conclusion",
+      "title": "Compara desde cero",
+      "speech": "When the chart starts at zero, you can judge the real size of the difference. Always look for the unit.",
+      "technique": "title",
+      "transition": "cut",
+      "sources": []
+    }
+  ],
+  "description": "La escala cambia la historia · muestra técnica con voz sintética local.",
+  "sources": []
+}

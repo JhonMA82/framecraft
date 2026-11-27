@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "title": "Cuando se mueve la Tierra",
+  "style": "science-3d",
+  "audience": "Público general",
+  "hook": "Rocks on opposite sides of a fault are pushed slowly, and store energy when they stick.",
+  "direction": "Dos planos con rótulos en español. Voz sintética de prueba en inglés.",
+  "scenes": [
+    {
+      "id": "falla",
+      "title": "Tensión bajo tierra",
+      "speech": "Rocks on opposite sides of a fault are pushed slowly, and store energy when they stick.",
+      "technique": "diagram",
+      "transition": "dip",
+      "sources": [
+        "usgs"
+      ],
+      "prompt": "Presenta una secuencia de tres conceptos.",
+      "labels": [
+        "Presión",
+        "Bloqueo",
+        "Energía"
+      ],
+      "visualization": "fault"
+    },
+    {
+      "id": "ondas",
+      "title": "La energía viaja",
+      "speech": "When the rocks finally slip, energy moves outward as waves and makes the ground shake.",
+      "technique": "diagram",
+      "transition": "cut",
+      "sources": [
+        "usgs"
+      ],
+      "prompt": "Presenta una secuencia de tres conceptos.",
+      "labels": [
+        "Falla",
+        "Ondas",
+        "Suelo"
+      ],
+      "visualization": "waves"
+    }
+  ],
+  "description": "Cuando se mueve la Tierra · muestra técnica con voz sintética local.",
+  "sources": [
+    {
+      "id": "usgs",
+      "title": "USGS · Science of Earthquakes",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
+      "claim": "La energía liberada en una falla viaja en ondas sísmicas."
+    }
+  ],
+  "music": "Tono ambiental suave"
+}

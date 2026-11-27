@@ -1,0 +1,42 @@
+{
+  "technical": {
+    "passed": true,
+    "errors": [],
+    "observed": {
+      "resolution": [
+        480,
+        854
+      ],
+      "fps": "24/1",
+      "video": "h264",
+      "audio": "aac",
+      "duration": 12.0,
+      "stream_delta_seconds": 0.0,
+      "peak_dbfs": -7.2
+    }
+  },
+  "creative": {
+    "reviewer": "Codex · revisión de muestra local",
+    "notes": "Los dos planos se revisaron en fotogramas de inicio, medio y cierre. Los conceptos distinguen presión, bloqueo, falla y ondas. Voz de prueba y capturas sin recursos comerciales. La sincronía se verificó en el reporte técnico; la prueba emplea audio sintético en inglés y rótulos en español.",
+    "critical": [],
+    "scores": {
+      "clarity": 4,
+      "hook": 3,
+      "continuity": 4,
+      "composition": 4,
+      "legibility": 4,
+      "pace": 4,
+      "transitions": 4,
+      "sound": 3,
+      "character_consistency": 5,
+      "style": 4
+    },
+    "status": "passed"
+  },
+  "caption_timing": {
+    "falla": "scene-audio-window",
+    "ondas": "scene-audio-window"
+  },
+  "fixture": true,
+  "fallbacks": []
+}

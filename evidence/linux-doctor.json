@@ -1,0 +1,24 @@
+{
+  "framecraft": "1.0.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "ffmpeg": true,
+  "ffprobe": true,
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "svg": true,
+  "subtitles": true,
+  "x264": true,
+  "fixture_voice": true,
+  "nvenc": false,
+  "hyperframes": true,
+  "faster_whisper": true,
+  "runtimes": {
+    "omp": false,
+    "codex": true,
+    "claude": false
+  },
+  "keys_present": {
+    "fal": false,
+    "elevenlabs": false
+  }
+}

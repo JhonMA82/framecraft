@@ -1,0 +1,81 @@
+{
+  "device": "cpu",
+  "language": "en",
+  "words": [
+    {
+      "word": " Rocks",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": " on",
+      "start": 0.68,
+      "end": 0.82
+    },
+    {
+      "word": " opposite",
+      "start": 0.82,
+      "end": 1.1
+    },
+    {
+      "word": " sides",
+      "start": 1.1,
+      "end": 1.56
+    },
+    {
+      "word": " of",
+      "start": 1.56,
+      "end": 1.78
+    },
+    {
+      "word": " the",
+      "start": 1.78,
+      "end": 1.86
+    },
+    {
+      "word": " faultberg",
+      "start": 1.86,
+      "end": 2.32
+    },
+    {
+      "word": " pushed",
+      "start": 2.32,
+      "end": 2.62
+    },
+    {
+      "word": " slowly,",
+      "start": 2.62,
+      "end": 3.26
+    },
+    {
+      "word": " and",
+      "start": 3.6,
+      "end": 3.7
+    },
+    {
+      "word": " store",
+      "start": 3.7,
+      "end": 4.0
+    },
+    {
+      "word": " energy",
+      "start": 4.0,
+      "end": 4.52
+    },
+    {
+      "word": " when",
+      "start": 4.52,
+      "end": 4.82
+    },
+    {
+      "word": " they",
+      "start": 4.82,
+      "end": 4.98
+    },
+    {
+      "word": " stick.",
+      "start": 4.98,
+      "end": 5.2
+    }
+  ]
+}

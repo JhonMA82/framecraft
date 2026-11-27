@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "title": "La semilla de Luz",
+  "style": "animated-story",
+  "audience": "Público general",
+  "hook": "Luz found a small seed at the end of a dry road. She carried it home inside a blue cup.",
+  "direction": "Dos planos con rótulos en español. Voz sintética de prueba en inglés.",
+  "scenes": [
+    {
+      "id": "hallazgo",
+      "title": "Una semilla inesperada",
+      "speech": "Luz found a small seed at the end of a dry road. She carried it home inside a blue cup.",
+      "technique": "diagram",
+      "transition": "dip",
+      "sources": [],
+      "prompt": "Presenta una secuencia de tres conceptos.",
+      "labels": [
+        "Semilla",
+        "Taza",
+        "Casa"
+      ]
+    },
+    {
+      "id": "regreso",
+      "title": "Un lugar para crecer",
+      "speech": "She shared her water with the seed. By morning, a tiny green leaf pointed toward the light.",
+      "technique": "diagram",
+      "transition": "cut",
+      "sources": [],
+      "prompt": "Presenta una secuencia de tres conceptos.",
+      "labels": [
+        "Agua",
+        "Brote",
+        "Sol"
+      ]
+    }
+  ],
+  "description": "La semilla de Luz · muestra técnica con voz sintética local.",
+  "sources": []
+}

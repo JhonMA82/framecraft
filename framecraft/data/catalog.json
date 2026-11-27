@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "models": {
+    "flux": {"provider":"fal","endpoint":"fal-ai/flux/schnell","capability":"image","output":"images","quality":3,"latency":"short","units":"image"},
+    "kling-motion": {"provider":"fal","endpoint":"fal-ai/kling-video/v2.1/standard/image-to-video","capability":"image-video","output":"video","quality":4,"latency":"long","units":"video-seconds"},
+    "kling-text": {"provider":"fal","endpoint":"fal-ai/kling-video/v2.1/master/text-to-video","capability":"video","output":"video","quality":4,"latency":"long","units":"video-seconds"},
+    "voice-fal": {"provider":"fal","endpoint":"fal-ai/elevenlabs/tts/multilingual-v2","capability":"tts","output":"audio","quality":4,"latency":"short","units":"characters"},
+    "voice-eleven": {"provider":"elevenlabs","endpoint":"eleven_multilingual_v2","capability":"tts","output":"audio","quality":4,"latency":"short","units":"manual"},
+    "studio-music": {"provider":"fal","endpoint":"fal-ai/stable-audio-25/text-to-audio","capability":"music","output":"audio","quality":4,"latency":"medium","units":"audio-seconds"},
+    "studio-sfx": {"provider":"fal","endpoint":"elevenlabs/sound-effects/v3","capability":"sfx","output":"audio","quality":4,"latency":"medium","units":"audio-seconds"},
+    "omni-avatar": {"provider":"fal","endpoint":"fal-ai/bytedance/omnihuman/v1.5","capability":"avatar","output":"video","quality":4,"latency":"long","units":"video-seconds"},
+    "sync-lips": {"provider":"fal","endpoint":"fal-ai/sync-lipsync/v2","capability":"lip-sync","output":"video","quality":4,"latency":"long","units":"video-seconds"},
+    "nano-edit": {"provider":"fal","endpoint":"fal-ai/nano-banana/edit","capability":"image-edit","output":"images","quality":4,"latency":"medium","units":"image"},
+    "clarity": {"provider":"fal","endpoint":"fal-ai/clarity-upscaler","capability":"upscale","output":"image","quality":4,"latency":"medium","units":"manual"}
+  }
+}

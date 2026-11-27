@@ -1,0 +1,18 @@
+[project]
+name = "framecraft"
+version = "1.0.0"
+description = "Harness local de producción audiovisual dirigido por agentes."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[project.scripts]
+framecraft = "framecraft.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "framecraft"
+module-root = ""

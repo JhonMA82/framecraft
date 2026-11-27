@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "title": "El final de Constantinopla",
+  "style": "cinematic-documentary",
+  "audience": "Público general",
+  "hook": "In fourteen fifty-three, Ottoman forces besieged Constantinople, the capital of the Byzantine Empire.",
+  "direction": "Dos planos con rótulos en español. Voz sintética de prueba en inglés.",
+  "scenes": [
+    {
+      "id": "asedio",
+      "title": "Una ciudad sitiada",
+      "speech": "In fourteen fifty-three, Ottoman forces besieged Constantinople, the capital of the Byzantine Empire.",
+      "technique": "title",
+      "transition": "dip",
+      "sources": [
+        "brit"
+      ]
+    },
+    {
+      "id": "caida",
+      "title": "29 de mayo de 1453",
+      "speech": "The city fell on May twenty-ninth. The conquest ended the Byzantine Empire and made the city an Ottoman capital.",
+      "technique": "title",
+      "transition": "cut",
+      "sources": [
+        "brit"
+      ]
+    }
+  ],
+  "description": "El final de Constantinopla · muestra técnica con voz sintética local.",
+  "sources": [
+    {
+      "id": "brit",
+      "title": "Britannica · Fall of Constantinople",
+      "url": "https://www.britannica.com/event/Fall-of-Constantinople-1453",
+      "claim": "El asedio culminó el 29 de mayo de 1453."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "unit": "micro-USD",
+  "jobs": [],
+  "estimated": 0,
+  "confirmed": 0,
+  "reserved": 0,
+  "rejected_requests": 0,
+  "unknown_upper_estimate": 0
+}

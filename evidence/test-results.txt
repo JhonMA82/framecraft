@@ -1,0 +1,22 @@
+test_ambiguous_submission_does_not_resend (test_framecraft.Contracts.test_ambiguous_submission_does_not_resend) ... ok
+test_assisted_and_director (test_framecraft.Contracts.test_assisted_and_director) ... ok
+test_auth_failure_rate_limit_or_missing_result (test_framecraft.Contracts.test_auth_failure_rate_limit_or_missing_result) ... ok
+test_concurrent_budget_and_reservation (test_framecraft.Contracts.test_concurrent_budget_and_reservation) ... ok
+test_does_not_forward_credentials_to_asset_hosts (test_framecraft.Contracts.test_does_not_forward_credentials_to_asset_hosts) ... ok
+test_fal_payload_status_fetch_and_cache (test_framecraft.Contracts.test_fal_payload_status_fetch_and_cache) ... ok
+test_modes_profiles_and_plan_validation (test_framecraft.Contracts.test_modes_profiles_and_plan_validation) ... ok
+test_no_keys_cannot_generate (test_framecraft.Contracts.test_no_keys_cannot_generate) ... ok
+test_provider_fallback_execution (test_framecraft.Contracts.test_provider_fallback_execution) ... ok
+test_revocation_and_fallback_selection (test_framecraft.Contracts.test_revocation_and_fallback_selection) ... ok
+test_timeout_resumes_same_job_and_cancel (test_framecraft.Contracts.test_timeout_resumes_same_job_and_cancel) ... ok
+test_batch_channel_with_local_audio (test_framecraft.EndToEnd.test_batch_channel_with_local_audio) ... ok
+test_four_completed_exports_and_reference (test_framecraft.EndToEnd.test_four_completed_exports_and_reference) ... ok
+test_installer_idempotence_preserves_profile_and_skill_paths (test_framecraft.EndToEnd.test_installer_idempotence_preserves_profile_and_skill_paths) ... ok
+test_production_using_provider_contracts_and_real_media (test_framecraft.EndToEnd.test_production_using_provider_contracts_and_real_media) ... ok
+test_resume_and_selective_regeneration (test_framecraft.EndToEnd.test_resume_and_selective_regeneration) ... ok
+test_two_stage_remote_video_composes_with_local_narration (test_framecraft.EndToEnd.test_two_stage_remote_video_composes_with_local_narration) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 33.286s
+
+OK

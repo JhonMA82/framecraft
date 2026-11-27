@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "title": "Cuando se mueve el suelo",
+  "style": "science-3d",
+  "audience": "Público general",
+  "hook": "¿Qué sale de la falla cuando ceden las rocas?",
+  "direction": "Plano corto educativo vertical en colores cálidos. Geometría ilustrativa.",
+  "description": "Una breve explicación sobre el origen de las ondas sísmicas.",
+  "sources": [
+    {
+      "id": "usgs",
+      "title": "USGS · Science of Earthquakes",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
+      "claim": "La energía de una falla se propaga en ondas sísmicas."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "muestra",
+      "title": "La energía sale de la falla",
+      "speech": "La roca acumula energía mientras la falla permanece trabada. Cuando cede, esa energía se propaga en ondas. Por eso sentimos que el suelo se mueve.",
+      "technique": "image-video",
+      "prompt": "Editorial educational illustration, vertical, cross-section of layered earth showing two rocky plates at a fault. No text.",
+      "sources": [
+        "usgs"
+      ],
+      "motion_prompt": "Camera locked, a gentle ground shift reveals a fault. Documentary diagram, no text."
+    }
+  ]
+}
