@@ -43,6 +43,7 @@ La preparación de proyectos nuevos y series usa `montage start` o `montage batc
 ## Documentación y pruebas
 
 - [Flujo completo](docs/flow.md): instalación, alta, autorización, etapas, lote, conciliación y actualización.
+- [Migración y respaldo](docs/migration.md): proyectos legados y copia de `FRAMECRAFT_HOME`.
 - [Referencia](docs/reference.md): comandos, banderas, configuración, entorno y rutas.
 - [Procedimientos y recuperación](docs/operations.md)
 - [Validación comercial explícita](docs/validation-real.md)

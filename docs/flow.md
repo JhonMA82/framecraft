@@ -248,7 +248,8 @@ uv run --locked install.py
 El instalador copia una versión nueva bajo `FRAMECRAFT_HOME/versions/`, prepara su entorno y
 apunta el ejecutable a ella. Los proyectos, canales, referencias y el ledger no se mueven. El
 checkout de OpenMontage está fijado a un commit y a un parche: si la revisión o el parche cambian,
-se crea un checkout nuevo y el anterior se conserva.
+se crea un checkout nuevo y el anterior se conserva. Para proyectos anteriores a esta integración,
+la [guía de migración](migration.md) cubre la detección, la reutilización y el respaldo.
 
 ## 11. Cuando algo falla
 

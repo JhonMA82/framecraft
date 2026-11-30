@@ -26,7 +26,7 @@ Contrato de invocación:
 | `framecraft cancel ID CLAVE` | Cancela un trabajo remoto `queued` con URL de cancelación. |
 | `framecraft reconcile ID CLAVE --confirmed USD\|--rejected` | Cierra manualmente una reserva incierta o fallida. |
 | `framecraft new INTENCIÓN [--name --channel --reference --duration --style --autonomy]` | Alta en el pipeline legado. |
-| `framecraft run\|resume\|status\|approve\|estimate\|authorize\|regenerate\|edit-voice\|review\|inspect\|studio ID …` | Pipeline legado. Ver `docs/legacy-plan.md`. |
+| `framecraft run\|resume\|status\|approve\|estimate\|authorize\|regenerate\|edit-voice\|review\|inspect\|studio ID …` | Pipeline legado. Ver [legacy-plan](legacy-plan.md) y [migración](migration.md). |
 | `framecraft batch ID ARCHIVO --channel` / `batch-run ID` | Lote del pipeline legado. |
 | `framecraft demo --case science\|history\|editorial\|story` | Fixture local del pipeline legado; no gasta créditos. |
 

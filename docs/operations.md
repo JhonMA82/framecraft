@@ -95,7 +95,8 @@ adapta el storyboard y el ritmo sin copiar el medio fuente.
 - Si falta el ID remoto tras un envío incierto, conserva la reserva y concilia con el proveedor
   antes de reintentar.
 - Si un proyecto es anterior a esta integración, usa `framecraft status ID` y `framecraft resume ID`
-  con el formato del [pipeline legado](legacy-plan.md). Los proyectos nuevos del Director usan
+  con el formato del [pipeline legado](legacy-plan.md); la [guía de migración](migration.md) cubre
+  la transición, la reutilización en nativo y el respaldo. Los proyectos nuevos del Director usan
   `montage`.
 - Si CUDA falla o no hay GPU, verifica la ejecución CPU de Whisper y FFmpeg antes de activar NVENC.
   Esta entrega no valida los controladores de una RTX 4070 SUPER.

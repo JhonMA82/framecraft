@@ -2,7 +2,8 @@
 
 > **Documento histórico.** Aplica solo a proyectos creados con `framecraft new` y ejecutados con
 > `run`, `resume` o `regenerate`. Las producciones nuevas usan `framecraft montage` y los esquemas
-> de OpenMontage; consulta el [flujo](flow.md) y la [referencia](reference.md).
+> de OpenMontage; consulta el [flujo](flow.md) y la [referencia](reference.md). Para reutilizar el
+> proyecto en la ruta nativa o respaldar el estado, consulta la [guía de migración](migration.md).
 
 La intención y la configuración efectiva quedan en `project-manifest.json`. La investigación, la
 estrategia, el guion y la dirección artística son trabajo del agente anfitrión. No envíes una ficha
