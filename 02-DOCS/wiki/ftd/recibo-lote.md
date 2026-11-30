@@ -43,6 +43,8 @@ Fuera: cambiar el producto, el formato del recibo o la política del lote.
   `stage`, `pipeline`, `renderer`, `equality`, `committed` y `emitter` exit 1. Los diez matan la
   prueba.
 
+- Publicación: commit `7362ceb` en `origin/main` (`b96aa06..7362ceb`), 1 archivo, +67/−2.
+
 ## Next
 
-Prueba lista en el árbol de trabajo. Sin commit ni push: no se solicitaron para este punto.
+Publicado en `origin/main` como `7362ceb`. No quedan pasos pendientes.
