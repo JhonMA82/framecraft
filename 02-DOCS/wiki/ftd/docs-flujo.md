@@ -59,8 +59,8 @@ conocimiento fuera de este documento.
   - El recibo de etapa solo aplica con etapa activa; corregido en `flow.md` y `reference.md`.
   - Límite de ID corregido de 63 a 64.
   - `--renderer` solo sustituye el renderer, no el pipeline; corregido en `creative-library.md`.
+- Publicación: commit `51d202f` en `origin/main` (`7089c17..51d202f`), 9 archivos, +630/−86.
 
 ## Next
 
-Cambios listos en el árbol de trabajo. Commit pendiente de decisión del usuario: no se solicitó
-y el árbol principal sigue abierto.
+Publicado en `origin/main` como `51d202f`. No quedan pasos pendientes.
