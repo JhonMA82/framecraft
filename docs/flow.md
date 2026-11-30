@@ -26,8 +26,9 @@ framecraft channel mi-canal --file canal.json
 ```
 
 `doctor` termina con código 2 si falta FFmpeg, ffprobe, librsvg, libass o libx264. El doctor
-nativo confirma el commit fijado y los runtimes (pipelines, Remotion, HyperFrames, Backlot); no
-comprueba que el parche de checkpoints siga aplicado.
+nativo confirma el commit fijado, los runtimes (pipelines, Remotion, HyperFrames, Backlot) y que
+los archivos del parche sigan intactos. Cada ejecución gestionada repite esa comprobación antes de
+usar el checkout.
 
 Dos claves de configuración no gobiernan la producción nativa y conviene saberlo antes:
 

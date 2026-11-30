@@ -54,7 +54,7 @@ Contrato de invocación:
 | `montage models` | Modelos usables por el broker y modelos nativos que declara OpenMontage. |
 | `montage state ID` | Estado de Backlot en JSON. |
 | `montage backlot [ID] [--serve]` | Abre Backlot; `--serve` lo mantiene en primer plano. |
-| `montage doctor` | Checkout nativo, pipelines, Remotion, HyperFrames y Backlot. |
+| `montage doctor` | Checkout nativo, parche aplicado, pipelines, Remotion, HyperFrames y Backlot. |
 | `montage studio ID` | Remotion Studio o preview de HyperFrames según el renderer; no edita artefactos. |
 | `montage reference PERFIL [VIDEO] [--observations ARCHIVO]` | Mide una referencia (requiere HyperFrames) o registra la lectura cualitativa. |
 | `montage batch ARCHIVO [--channel --group]` | Crea de 1 a 25 proyectos con ledger compartido. |
@@ -117,7 +117,7 @@ desconocidas.
 | --- | --- |
 | `FRAMECRAFT_HOME` | Raíz de estado. Por defecto `~/.framecraft`. Se resuelve al importar. |
 | `FRAMECRAFT_RELEASE_ROOT` | Directorio de la versión instalada; lo fija el lanzador. En el checkout apunta al repositorio. |
-| `FRAMECRAFT_OPENMONTAGE` | Checkout de OpenMontage explícito; si no, se usa el marcador de instalación. |
+| `FRAMECRAFT_OPENMONTAGE` | Checkout de OpenMontage explícito; omite la verificación del parche gestionado. |
 | `FRAMECRAFT_OPENMONTAGE_PYTHON` | Intérprete explícito del checkout nativo. |
 | `FAL_KEY`, `ELEVENLABS_API_KEY` | Credenciales del broker. Solo las lee el proceso principal. |
 | `PI_CODING_AGENT_DIR` | Destino de la skill de OMP cuando se instala. |

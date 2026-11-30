@@ -1,4 +1,5 @@
 """Tests import the pinned OpenMontage installation and invoke real native APIs."""
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -6,10 +7,71 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from framecraft import montage, pipeline
-from framecraft.core import Error, read, save
+from framecraft.core import Error, file_hash, read, save
 from framecraft.providers import Provider, RemoteError
 
 V = {'version':'1.0'}
+
+FILES = tuple(sorted(montage.PATCHED))
+PATCH_FILE = Path(__file__).resolve().parents[1] / 'integrations/openmontage/checkpoints.patch'
+
+
+class PatchIntegrity(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.home = Path(self.temp.name) / 'home'
+        self.checkout = self.home / 'upstream' / 'openmontage-test'
+        for name in FILES:
+            file = self.checkout / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text('patched ' + name, encoding='utf-8')
+        save(self.home / 'openmontage-runtime.json',
+             {'commit': montage.PIN, 'checkout': self.checkout.name,
+              'patch_sha256': file_hash(PATCH_FILE),
+              'patched': {name: file_hash(self.checkout / name) for name in FILES}})
+        self.patcher = patch.object(montage, 'HOME', self.home)
+        self.patcher.start()
+        self.addCleanup(self.patcher.stop)
+
+    def test_location_accepts_intact_patch(self):
+        self.assertEqual(montage.location(), self.checkout.resolve())
+
+    def test_location_rejects_altered_file(self):
+        (self.checkout / 'lib/checkpoint.py').write_text('reverted', encoding='utf-8')
+        with self.assertRaisesRegex(Error, 'parche'):
+            montage.location()
+
+    def test_location_rejects_missing_file(self):
+        (self.checkout / 'backlot/state.py').unlink()
+        with self.assertRaisesRegex(Error, 'parche'):
+            montage.location()
+
+    def test_patch_targets_are_recorded(self):
+        from integrations.openmontage.install_runtime import patched_files
+        result = patched_files(self.checkout, PATCH_FILE)
+        self.assertEqual(set(result), set(montage.PATCHED))
+        self.assertEqual(result['lib/checkpoint.py'], file_hash(self.checkout / 'lib/checkpoint.py'))
+
+    def test_marker_requires_all_patch_targets(self):
+        marker = read(self.home / 'openmontage-runtime.json')
+        marker['patched'].pop('backlot/ui/board.js')
+        save(self.home / 'openmontage-runtime.json', marker)
+        with self.assertRaisesRegex(Error, 'marcador'):
+            montage.location()
+
+    def test_marker_patch_hash_mismatch_is_rejected(self):
+        marker = read(self.home / 'openmontage-runtime.json')
+        marker['patch_sha256'] = '0' * 64
+        save(self.home / 'openmontage-runtime.json', marker)
+        with self.assertRaisesRegex(Error, 'parche'):
+            montage.location()
+
+    def test_canonical_checkout_without_marker_is_not_trusted(self):
+        (self.home / 'openmontage-runtime.json').unlink()
+        shutil.copytree(self.checkout, self.home / 'upstream' / ('openmontage-' + montage.PIN))
+        with self.assertRaisesRegex(Error, 'parche'):
+            montage.location()
 
 
 @unittest.skipUnless(Path(montage.interpreter()).is_file(), 'requires installed OpenMontage')

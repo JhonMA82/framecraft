@@ -43,6 +43,24 @@ def command(*argv, cwd=None):
     subprocess.run([str(a) for a in argv], env=native_env(), cwd=cwd, check=True)
 
 
+def patched_files(checkout, patch):
+    """Hashes of the files the patch touched, used to detect reverted installs."""
+    root = checkout.resolve()
+    names = []
+    for line in patch.read_text(encoding='utf-8').splitlines():
+        if line.startswith('+++ b/'):
+            name = line[6:].strip()
+            if name and name not in names:
+                names.append(name)
+    result = {}
+    for name in names:
+        file = (root / name).resolve()
+        if not file.is_relative_to(root) or not file.is_file():
+            raise Error(f'El parche no dejó {name} en el checkout nativo.')
+        result[name] = file_hash(file)
+    return result
+
+
 def install(uv, npm):
     if not shutil.which('git') or not npm:
         raise Error('La integración requiere Git y Node.js con npm.')
@@ -79,4 +97,6 @@ def install(uv, npm):
     if problems:
         raise Error('Biblioteca creativa incompleta: ' + str(problems))
 
-    save(HOME / 'openmontage-runtime.json', {'commit': PIN, 'checkout': target.name, 'patch_sha256': file_hash(patch)})
+    save(HOME / 'openmontage-runtime.json', {'commit': PIN, 'checkout': target.name,
+                                             'patch_sha256': file_hash(patch),
+                                             'patched': patched_files(target, patch)})

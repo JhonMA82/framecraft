@@ -7,10 +7,14 @@ import subprocess
 import time
 from uuid import uuid4
 
-from .core import Error, HOME, config, digest, event, identifier, local_path, native_env, project_lock, read, save
+from .core import Error, HOME, config, digest, event, file_hash, identifier, local_path, native_env, project_lock, read, run, save
 from . import pipeline, native_creative
 
 PIN = '2e003e65fa99a0f329478a2c1cdcf26bc481933a'
+PATCHED = frozenset({
+    'backlot/state.py', 'backlot/ui/board.js', 'lib/checkpoint.py',
+    'tools/video/hyperframes_compose.py', 'tools/video/video_compose.py',
+})
 RENDERERS = ('hyperframes', 'remotion', 'ffmpeg')
 ROUTES = {
     'viral-explainer': ('animated-explainer', 'hyperframes'),
@@ -34,6 +38,32 @@ PLAYBOOKS = {
 }
 
 
+def _verify_patch(checkout, state):
+    """Reject a managed checkout whose applied patch is missing or altered."""
+    patch = Path(__file__).resolve().parents[1] / 'integrations' / 'openmontage' / 'checkpoints.patch'
+    fingerprint = state.get('patch_sha256')
+    if patch.is_file() and fingerprint is not None and fingerprint != file_hash(patch):
+        raise Error('El parche de OpenMontage no coincide con la integración instalada. Reinstala con el instalador.')
+    expected = state.get('patched')
+    if not expected:
+        if not patch.is_file():
+            raise Error('No se puede verificar el parche de OpenMontage. Reinstala con el instalador.')
+        result = run(['git', '-C', str(checkout), 'apply', '--reverse', '--check', str(patch)], check=False)
+        if result.returncode:
+            raise Error('El parche de OpenMontage no está aplicado en el checkout. Reinstala con el instalador.')
+        return
+    if not isinstance(expected, dict) or set(expected) != PATCHED:
+        raise Error('El marcador de OpenMontage no permite verificar el parche. Reinstala con el instalador.')
+    root = checkout.resolve()
+    for name, recorded in expected.items():
+        if not isinstance(name, str) or not name:
+            raise Error('El marcador de OpenMontage no permite verificar el parche. Reinstala con el instalador.')
+        file = (root / name).resolve()
+        if (not file.is_relative_to(root) or not file.is_file()
+                or file_hash(file) != recorded):
+            raise Error('El parche de OpenMontage fue alterado o retirado. Reinstala con el instalador.')
+
+
 def location():
     explicit = os.environ.get('FRAMECRAFT_OPENMONTAGE')
     if explicit:
@@ -43,8 +73,13 @@ def location():
         state = read(marker)
         if state['commit'] != PIN:
             raise Error('Actualiza el checkout nativo con el instalador.')
-        return local_path(HOME/'upstream', state['checkout'])
-    return HOME / 'upstream' / ('openmontage-' + PIN)
+        checkout = local_path(HOME/'upstream', state['checkout'])
+        _verify_patch(checkout, state)
+        return checkout
+    checkout = HOME / 'upstream' / ('openmontage-' + PIN)
+    if checkout.exists():
+        _verify_patch(checkout, {})
+    return checkout
 
 
 def interpreter():
