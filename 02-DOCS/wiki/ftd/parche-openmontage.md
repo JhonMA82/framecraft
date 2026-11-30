@@ -51,7 +51,8 @@ override explícito `FRAMECRAFT_OPENMONTAGE`.
   - Añadida la comprobación de deriva con `patch_sha256`; test
     `test_marker_patch_hash_mismatch_is_rejected`.
 - Tests del módulo finales: 13 pruebas, 7 nuevas OK, 6 integraciones nativas omitidas.
+- Publicación: commit `b96aa06` en `origin/main` (`51d202f..b96aa06`), 5 archivos, +127/−9.
 
 ## Next
 
-Cambio listo en el árbol de trabajo. Sin commit ni push: no se solicitaron para este punto.
+Publicado en `origin/main` como `b96aa06`. No quedan pasos pendientes.
