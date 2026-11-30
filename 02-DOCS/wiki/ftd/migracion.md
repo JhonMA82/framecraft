@@ -46,6 +46,8 @@ Fuera: código, conversión automática de proyectos, cambios al formato del man
   - `montage inspect` antes de publicar, no después.
   - Ruta `projects` configurable advertida.
 
+- Publicación: commit `3c15757` en `origin/main` (`7362ceb..3c15757`), 6 archivos, +240/−4.
+
 ## Next
 
-Guía lista en el árbol de trabajo. Sin commit ni push: no se solicitaron para este punto.
+Publicada en `origin/main` como `3c15757`. No quedan pasos pendientes.
