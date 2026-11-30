@@ -1,8 +1,17 @@
-# Matriz de aceptación de Frame Craft 1.0 — estado de este parche
+# Matriz de aceptación de Frame Craft 1.0 — snapshot histórico
 
-Base objetivo: `ab5184be16c0a22303bc252990caa818b2e20e54`.
+> **Documento histórico, no estado actual.** Fotografía del parche contra `ab5184b`, tomada el
+> 2026-11-27 antes de integrarse en `main`. La entrega verificada es `7089c17`. La tabla siguiente no se
+> reevaluó: conserva los estados de aquel intento. Para el estado verificado del checkout, consulta
+> el [informe de entrega](delivery-report.md) y `evidence/`.
 
-**No es una declaración de cierre.** Los módulos nuevos se ejecutaron aisladamente en Linux, con Python 3.13 y FFmpeg 7.1.5. No fue posible clonar el repositorio ni instalar los upstream en el entorno de trabajo. La creación de una rama por el conector de GitHub fue rechazada con HTTP 403. El parche no se ha aplicado ni publicado en `main`.
+Base objetivo del parche: `ab5184be16c0a22303bc252990caa818b2e20e54`.
+
+**No es una declaración de cierre del producto.** En el momento de este informe, los módulos
+nuevos se ejecutaron aisladamente en Linux, con Python 3.13 y FFmpeg 7.1.5. No fue posible clonar
+el repositorio ni instalar los upstream en el entorno de autoría. La creación de una rama por el
+conector de GitHub fue rechazada con HTTP 403. En ese momento el parche no se había aplicado ni
+publicado en `main`; sí está integrado en `main`.
 
 | ID | Requisito | Prioridad | Estado | Evidencia / limitación |
 |---|---|---|---|---|
