@@ -9,8 +9,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-from framecraft import media, pipeline, reference
-from framecraft.core import Error, config, read, route, save, styles, validate_plan
+from framecraft import media, montage, montage_worker, pipeline, reference
+from framecraft.core import Error, config, digest, read, route, save, styles, validate_plan
 from framecraft.ledger import Ledger, money
 from framecraft.providers import Provider, RemoteError, catalog, choose, input_for
 
@@ -219,6 +219,71 @@ class Contracts(Setup):
             save(path / 'plan.json', plan)
             with self.assertRaises(Error):
                 pipeline.Production(path).gate()
+
+
+class BatchReceipt(unittest.TestCase):
+    def test_reauthorization_invalidates_receipt_and_keeps_commitment(self):
+        with tempfile.TemporaryDirectory() as temp:
+            projects = Path(temp)
+            project = projects / 'ep-1'
+            project.mkdir()
+            save(project / 'project-manifest.json', {'scope': 'batch-serie'})
+            other = projects / 'ep-2'
+            other.mkdir()
+            save(other / 'project-manifest.json', {'scope': 'batch-serie'})
+            state = {'scope': 'batch-serie',
+                     'montage': {'pipeline': 'animated-explainer', 'renderer': 'remotion'}}
+            ledger = Ledger(projects / '.billing' / 'batch-serie.sqlite3')
+            auth = {
+                'budget': money('20'), 'models': {'native-flux': money('5')},
+                'providers': ['fal'], 'reserve_pct': 0, 'regeneration': True,
+                'fallback': False, 'min_quality': 3, 'expires': time.time() + 3600,
+                'production': {'pipelines': ['animated-explainer'], 'renderers': ['remotion']},
+            }
+            ledger.bind_policy(auth)
+            ledger.reserve('job-1', 'ep-1', 'fal', 'native-flux', money('5'), auth)
+            request = {'scope': 'batch-serie', 'id': 'ep-1', 'stage': 'proposal',
+                       'pipeline': 'animated-explainer', 'renderer': 'remotion'}
+            token = montage.receipt(project, state, 'proposal')
+            self.assertEqual(montage_worker.verify_receipt(projects, request | {'receipt': token})['budget'],
+                             auth['budget'])
+
+            # Misma vigencia: el único cambio es el presupuesto, así que solo la huella puede rechazar.
+            renewed = auth | {'budget': money('19')}
+            ledger.bind_policy(renewed)
+            with self.assertRaisesRegex(ValueError, 'cambió'):
+                montage_worker.verify_receipt(projects, request | {'receipt': token})
+            refreshed = montage.receipt(project, state, 'proposal')
+            montage_worker.verify_receipt(projects, request | {'receipt': refreshed})
+
+            # El gasto completado también bloquea un presupuesto inferior; el igual se acepta.
+            ledger.update('job-1', 'delivered', confirmed=money('5'))
+            with self.assertRaisesRegex(Error, 'inferior'):
+                ledger.bind_policy(renewed | {'budget': money('4')})
+            ledger.bind_policy(renewed | {'budget': money('5')})
+            self.assertEqual(ledger.policy()['budget'], money('5'))
+            report = ledger.report()
+            self.assertEqual(report['reserved'], 0)
+            self.assertEqual(report['confirmed'], money('5'))
+
+            # Otra política de alcance con la misma huella: borrar la comprobación del manifiesto
+            # haría que este recibo se aceptara contra el ledger equivocado.
+            Ledger(projects / '.billing' / 'batch-otra.sqlite3').bind_policy(renewed | {'budget': money('5')})
+            current = montage.receipt(project, state, 'proposal')
+            plain = request | {'receipt': current}
+            for change in ({'scope': 'batch-otra'}, {'id': 'ep-2'}, {'stage': 'edit'},
+                           {'pipeline': 'animation'}, {'renderer': 'hyperframes'}):
+                with self.assertRaisesRegex(ValueError, 'cambió|inválido|no cubre'):
+                    montage_worker.verify_receipt(projects, plain | change)
+
+            # Huella y vigencia coinciden; solo la ventana temporal puede rechazar.
+            expired = renewed | {'budget': money('5'), 'expires': time.time() - 1}
+            ledger.bind_policy(expired)
+            stale = {'issuer': 'framecraft', 'project_id': 'ep-1', 'stage': 'proposal',
+                     'policy_digest': digest(expired), 'issued': time.time() - 100,
+                     'expires': expired['expires']}
+            with self.assertRaisesRegex(ValueError, 'expiró|cambió'):
+                montage_worker.verify_receipt(projects, request | {'receipt': stale})
 
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg required')
