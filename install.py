@@ -42,10 +42,10 @@ def replace_owned(path, data, owned):
 
 def main():
     parser = argparse.ArgumentParser(description='Instalar o actualizar Frame Craft')
-    parser.add_argument('--agents', choices=['all', 'omp', 'codex', 'claude', 'none'], default='all')
+    parser.add_argument('--agents', choices=['all', 'omp', 'codex', 'claude', 'opencode', 'none'], default='all')
     parser.add_argument('--hyperframes', action='store_true', help='Prepara Studio y Chromium.')
     parser.add_argument('--whisper', action='store_true', help='Instala Faster Whisper en un entorno aislado.')
-    parser.add_argument('--project-local', type=Path, help='Instala las skills en un workspace específico.')
+    parser.add_argument('--project-local', type=Path, help='Instala las skills y el comando de OpenCode en un workspace específico.')
     parser.add_argument('--legacy-only', action='store_true', help='Instala solo el CLI anterior para proyectos existentes.')
     args = parser.parse_args()
     if sys.version_info < (3, 11):
@@ -117,13 +117,19 @@ def main():
     if SHELL:
         runner.chmod(0o755)
     if args.project_local:
-        destinations = {key: args.project_local.resolve() / root / 'skills'
-                        for key, root in [('omp', '.omp'), ('codex', '.agents'), ('claude', '.claude')]}
+        workspace = args.project_local.resolve()
+        destinations = {key: workspace / root / 'skills'
+                        for key, root in [('omp', '.omp'), ('codex', '.agents'),
+                                          ('claude', '.claude'), ('opencode', '.opencode')]}
+        opencode_command = workspace / '.opencode' / 'commands' / 'framecraft-director.md'
     else:
         h = Path.home()
         omp = Path(os.environ.get('PI_CODING_AGENT_DIR', h / '.omp' / 'agent'))
+        config_home = Path(os.environ.get('XDG_CONFIG_HOME') or h / '.config')
+        opencode = config_home / 'opencode'
         destinations = {'omp': omp / 'skills', 'codex': h / '.agents' / 'skills',
-                        'claude': h / '.claude' / 'skills'}
+                        'claude': h / '.claude' / 'skills', 'opencode': opencode / 'skills'}
+        opencode_command = opencode / 'commands' / 'framecraft-director.md'
     source = ROOT / 'skills' / 'framecraft-director'
     files = [(label, path / 'framecraft-director' / f.relative_to(source), f) for label, path in destinations.items()
              if args.agents in {label, 'all'} for f in source.rglob('*.md')]
@@ -132,6 +138,9 @@ def main():
         data = data.replace('FRAMECRAFT_DOCS_PATH', str(target / 'docs'))
         replace_owned(path, data, owned)
         save(ownership, sorted(owned))
+    if args.agents in {'opencode', 'all'}:
+        command_source = ROOT / 'integrations' / 'opencode' / 'commands' / 'framecraft-director.md'
+        replace_owned(opencode_command, command_source.read_text(encoding='utf-8'), owned)
     save(ownership, sorted(owned))
     print(f'Frame Craft {core.VERSION}\nCLI: {runner}\nDiagnóstico: "{runner}" doctor')
     print('Abre una nueva sesión de tu agente y pide un vídeo en lenguaje natural.')

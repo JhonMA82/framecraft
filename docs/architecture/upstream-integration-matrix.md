@@ -9,7 +9,7 @@ La revisión de Frame Craft se basó en `f293764e35597e15f2ec7752a26a89fe29df344
 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | npm 4.0.484 · Remotion License | Integración vía composer y lock de OpenMontage. CLI, Composition, Sequence, Audio y curvas frame-accurate. | Muestras editables TSX, verificación de H.264/AAC y prueba adicional de BarChart original con artefacto de montaje stock. Studio disponible desde la CLI. Sin Lambda ni SaaS. |
 | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | FFmpeg 7.1.5 · LGPL/GPL según build | Integración directa vía herramientas upstream y capa de normalización/inspección. | Decodificación y mezcla en todas las muestras. NVENC requiere hardware compatible. |
 | [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | 1.2.1 · MIT; pesos en lock | Integración directa. Worker CTranslate2 tras PCM de 16 kHz. | Prueba CPU en evidencia. CUDA pendiente en el equipo del operador. |
-| [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) | 1263bcd83293 · MIT | Agent Skills nativa. Ruta .omp/skills o .omp/agent/skills. | Prueba de instalación de skill. Sesión interactiva pendiente; mismo contrato para Codex/Claude. |
+| [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) | 1263bcd83293 · MIT | Agent Skills nativa. Ruta .omp/skills o .omp/agent/skills. | Prueba de instalación de skill. Sesión interactiva pendiente; mismo contrato para Codex/Claude/OpenCode. |
 
 ## Recursos instalados bajo demanda
 

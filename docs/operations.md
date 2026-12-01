@@ -11,9 +11,10 @@ Las herramientas de producción, la skill principal y las bibliotecas instaladas
 ejecutable se apunta a la versión nueva después de preparar dependencias. La reinstalación usa sus
 locks y no limpia el entorno activo.
 
-El instalador acepta `--agents all|omp|codex|claude|none`, `--project-local DIR`,
+El instalador acepta `--agents all|omp|codex|claude|opencode|none`, `--project-local DIR`,
 `--hyperframes`, `--whisper` y `--legacy-only`. Sin `--legacy-only` aprovisiona OpenMontage,
-HyperFrames, Remotion y Faster Whisper.
+HyperFrames, Remotion y Faster Whisper. Con `opencode`, la skill se instala en
+`~/.config/opencode/skills/` y el comando `/framecraft-director` en `~/.config/opencode/commands/`.
 
 `framecraft config --file AJUSTES.json` y `framecraft channel MI-CANAL --file CANAL.json`
 configuran idioma, tamaño, FPS, voz, proveedores, método de subtítulos, identidad y reglas

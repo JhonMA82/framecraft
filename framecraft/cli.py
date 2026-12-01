@@ -38,7 +38,7 @@ def doctor():
             'svg': 'librsvg' in decoders, 'subtitles': 'subtitles' in filters, 'x264': 'libx264' in encoders,
             'fixture_voice': 'flite' in filters, 'nvenc': bool(ffmpeg and media.nvenc()),
             'hyperframes': media.hyperframes(), 'faster_whisper': media.whisper_available(),
-            'runtimes': {name: shutil.which(name) for name in ['omp', 'codex', 'claude']},
+            'runtimes': {name: shutil.which(name) for name in ['omp', 'codex', 'claude', 'opencode']},
             'keys_present': {'fal': bool(os.getenv('FAL_KEY')), 'elevenlabs': bool(os.getenv('ELEVENLABS_API_KEY'))}}
 
 

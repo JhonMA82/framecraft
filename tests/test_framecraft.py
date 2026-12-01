@@ -367,11 +367,27 @@ class EndToEnd(Setup):
         subprocess.run(command, cwd=ROOT, env=env, check=True, capture_output=True)
         self.assertEqual(config_file.read_bytes(), original)
         installed = []
-        for agent in ('.omp', '.agents', '.claude'):
+        for agent in ('.omp', '.agents', '.claude', '.opencode'):
             installed.append((workspace / agent / 'skills/framecraft-director/SKILL.md').read_bytes())
-        self.assertEqual(installed[0], installed[1])
-        self.assertEqual(installed[1], installed[2])
+        for skill in installed[1:]:
+            self.assertEqual(installed[0], skill)
         self.assertNotIn(b'FRAMECRAFT_CLI_PATH', installed[0])
+        command = (workspace / '.opencode/commands/framecraft-director.md').read_text(encoding='utf-8')
+        self.assertIn('$ARGUMENTS', command)
+
+    def test_installer_opencode_only_installs_skill_and_command(self):
+        workspace = self.root / 'opencode workspace'
+        env = os.environ | {'FRAMECRAFT_HOME': str(self.root / 'opencode-installed')}
+        command = [os.sys.executable, 'install.py', '--legacy-only', '--agents', 'opencode',
+                   '--project-local', str(workspace)]
+        subprocess.run(command, cwd=ROOT, env=env, check=True, capture_output=True)
+        skill = workspace / '.opencode/skills/framecraft-director/SKILL.md'
+        self.assertTrue(skill.is_file())
+        self.assertNotIn(b'FRAMECRAFT_CLI_PATH', skill.read_bytes())
+        template = (workspace / '.opencode/commands/framecraft-director.md').read_text(encoding='utf-8')
+        self.assertIn('$ARGUMENTS', template)
+        for agent in ('.omp', '.agents', '.claude'):
+            self.assertFalse((workspace / agent).exists())
 
     def test_two_stage_remote_video_composes_with_local_narration(self):
         folder = self.root / 'hybrid'

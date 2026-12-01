@@ -1,6 +1,6 @@
 # Frame Craft
 
-Harness personal para dirigir producciones audiovisuales con OMP, Codex y Claude Code. Frame Craft conserva tus preferencias, prepara la autorización y coordina al agente. OpenMontage ejecuta sus propios pipelines, checkpoints y herramientas de composición. Backlot permite seguir cada producción.
+Harness personal para dirigir producciones audiovisuales con OMP, Codex, Claude Code y OpenCode. Frame Craft conserva tus preferencias, prepara la autorización y coordina al agente. OpenMontage ejecuta sus propios pipelines, checkpoints y herramientas de composición. Backlot permite seguir cada producción.
 
 ## Instalación
 
@@ -10,7 +10,7 @@ En Linux o WSL, prepara Git, uv, Node 22+ y FFmpeg con ffprobe, libass, librsvg 
 uv run --locked install.py
 ```
 
-El instalador aprovisiona OpenMontage, Backlot, HyperFrames, Remotion, Chromium, Faster Whisper y recursos creativos fijados. El paso inicial descarga dependencias. Usa el ejecutable impreso por el instalador o añádelo al PATH. `--agents omp` instala solo la skill de OMP. `--project-local DIR` permite limitar el descubrimiento a un workspace. `--legacy-only` instala solo el CLI anterior; `--hyperframes` y `--whisper` fuerzan esos componentes.
+El instalador aprovisiona OpenMontage, Backlot, HyperFrames, Remotion, Chromium, Faster Whisper y recursos creativos fijados. El paso inicial descarga dependencias. Usa el ejecutable impreso por el instalador o añádelo al PATH. `--agents omp` instala solo la skill de OMP; `--agents opencode` instala la skill y el comando de OpenCode. `--project-local DIR` permite limitar el descubrimiento a un workspace. `--legacy-only` instala solo el CLI anterior; `--hyperframes` y `--whisper` fuerzan esos componentes.
 
 ```bash
 framecraft doctor
@@ -20,7 +20,7 @@ framecraft montage backlot
 
 ## Primer video
 
-Configura `FAL_KEY` en el entorno de la sesión que usará el broker. Crea una sesión de OMP e invoca `/skill:framecraft-director` o escribe la intención de forma natural. En Codex usa `$framecraft-director` y en Claude Code `/framecraft-director`.
+Configura `FAL_KEY` en el entorno de la sesión que usará el broker. Crea una sesión de OMP e invoca `/skill:framecraft-director` o escribe la intención de forma natural. En Codex usa `$framecraft-director`, en Claude Code `/framecraft-director` y en OpenCode `/framecraft-director` o lenguaje natural.
 
 > Crea un explicativo vertical de un minuto sobre la circulación de la sangre. Usa diagramas con movimiento y narra en español mexicano.
 

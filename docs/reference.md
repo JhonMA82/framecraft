@@ -158,8 +158,8 @@ FRAMECRAFT_HOME/
 
 | Bandera | Efecto |
 | --- | --- |
-| `--agents all\|omp\|codex\|claude\|none` | Dónde copiar la skill. Por defecto `all`. |
-| `--project-local DIR` | Instala la skill solo en ese workspace. |
+| `--agents all\|omp\|codex\|claude\|opencode\|none` | Dónde copiar la skill. En OpenCode también instala el comando `/framecraft-director`. Por defecto `all`. |
+| `--project-local DIR` | Instala las skills (y el comando de OpenCode) solo en ese workspace. |
 | `--hyperframes` | Fuerza la preparación de HyperFrames y Chromium. |
 | `--whisper` | Fuerza la instalación de Faster Whisper. |
 | `--legacy-only` | Instala solo el CLI anterior; omite OpenMontage, HyperFrames y Whisper. |
